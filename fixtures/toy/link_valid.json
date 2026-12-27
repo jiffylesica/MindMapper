@@ -1,0 +1,10 @@
+{
+  "from_concept": "brake",
+  "to_concept": "bicycle",
+  "link_type": "is_part_of",
+  "claim": {
+    "statement": "A brake is part of a bicycle.",
+    "source_url": "https://example.org/bicycle-overview",
+    "excerpt": "a part of a bicycle"
+  }
+}

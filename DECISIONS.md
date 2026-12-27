@@ -1,0 +1,129 @@
+# Decision log
+
+Template: Date / Decision / Options considered / Why / What would make me revisit it.
+
+---
+
+## 2026-11-22: Project-first, one lecture per section
+- **Decision:** Build the product; learn each concept from a just-in-time lecture per section.
+- **Options:** A course first, then the project; project with no lectures.
+- **Why:** Jiffy wants a product and understanding of every part, not a course.
+- **Revisit if:** Lectures become a bottleneck or stop reflecting what was actually built.
+
+## 2026-11-22: Claude writes code only on explicit instruction, always with a walkthrough
+- **Decision:** Jiffy writes the MindMap code. Claude writes lectures, tests, fixtures, stubs, config and walkthroughs; code on request, with a walkthrough.
+- **Options:** Claude builds and Jiffy reviews; fully hands-off Claude.
+- **Why:** The "no black boxes" promise needs Jiffy to author and defend the code.
+- **Revisit if:** Boilerplate dominates Jiffy's time without teaching value.
+
+## 2026-11-22: Repo-contained agent with enforced permissions
+- **Decision:** `AGENT_GUIDELINES.md` plus `.claude/settings.json` rules and sandbox; dev container as the strongest option.
+- **Options:** Instructions only; container only.
+- **Why:** Instructions are advisory; tooling enforces what it can. Bash deny rules are not a security boundary, so the sandbox matters.
+- **Revisit if:** The sandbox blocks legitimate work often, or a container becomes easier to run.
+
+## 2026-11-22: Plain pipeline functions before the agent loop
+- **Decision:** Build tools and pipeline as ordinary functions (§01–07); the agent loop (§08) only chooses among them.
+- **Options:** Agent-first; framework (LangGraph) first.
+- **Why:** The agent stays inspectable; deleting it leaves a working pipeline.
+- **Revisit if:** The fixed pipeline can't express a needed behaviour (decided with evidence in §10).
+
+## 2026-11-22: Answer key built after the first end-to-end run
+- **Decision:** Section 09, after §08's first run; its sources are kept away from the tool.
+- **Options:** Key first.
+- **Why:** Avoids grading the tool's own homework and designing around a key before seeing real output.
+- **Revisit if:** Early sections need a target to judge quality.
+
+## 2026-11-22: JSON files + NetworkX storage
+- **Decision:** No graph database.
+- **Options:** Neo4j or similar.
+- **Why:** v0 scale is small; files are inspectable and diffable.
+- **Revisit if:** Maps grow past what memory/JSON handle comfortably.
+
+## 2026-11-22: Topics
+- **Decision:** Build = AI in energy; practice (toy examples) = originally rowing, superseded 2026-11-22 (see below); stress test (later) = semiotics.
+- **Why:** Real target, a safe toy domain, and a hard abstract case.
+- **Revisit if:** The build topic proves too narrow or too broad.
+
+## 2026-11-22: Layout choices made at bootstrap (flagged for Jiffy to confirm)
+- **Decision:** Repo root is this folder (`MindMapper/`), not `research-MindMap/`. Package directory is `src/MindMap/` exactly as in the brief (import name `MindMap`); the distribution name in `pyproject.toml` is `mindmap`. Python `>=3.12` because `networkx` 3.7 requires it. `uv` was not found on this machine, so nothing is installed yet. Tests run via `pytest` with `pythonpath = ["src"]`.
+- **Options:** lowercase `mindmap` package (PEP 8 style); `pip` + venv instead of `uv`.
+- **Why:** Follow the brief literally where it was explicit; flag the rest.
+- **Revisit if:** The mixed-case package name causes friction, or Jiffy prefers a different tool.
+
+## 2026-11-22: Simple everyday examples, not always rowing
+- **Decision:** Lectures, exercises and fixtures use simple, plain-English examples from everyday life (bicycles, kitchens, libraries, timetables), chosen per concept for clarity, instead of rowing every time. Test fixtures moved from `fixtures/rowing/` to `fixtures/toy/` and now use a bicycle theme. Build topic (AI in energy) and later stress test (semiotics) are unchanged.
+- **Options:** Keep rowing; pick one new practice topic.
+- **Why:** Jiffy finds the repeated rowing examples distracting; the goal is understanding, and the best example differs per idea.
+- **Revisit if:** Mixed examples make fixtures or lectures feel inconsistent.
+
+## 2026-11-22: Lecture standard raised (docs/lecture-standard.md)
+- **Decision:** Every lecture follows `docs/lecture-standard.md`: each concept gets its own subsection with four labelled parts (plain English, technical term, worked example with real values, in this project); process steps list input, output, file, failure and principle; exercises name the concept they practise, show a worked example first, supply their data, define "done", and have an answer key (kept at the end of the lecture). Lectures 00 and 01 were rewritten to this standard; toy code in them was run before inclusion. Corrected a mistake in the first draft of lecture 01: the tests can't partly pass before all ten imported names exist, so the build order now starts by adding empty models.
+- **Options:** Keep the compact 13-part format; add detail only on request.
+- **Why:** Jiffy found the first lectures vague, with merged concept bullets and exercises that were hard to start.
+- **Revisit if:** Lectures become too long to finish in a sitting; then split them rather than thin them.
+
+## 2026-11-22: Claude Code lessons follow the lecture standard too
+- **Decision:** CC01 and CC02 were rewritten to the lecture standard (four-part concepts, worked-example exercises with answer keys). This replaces the brief's "under about two pages" guideline for CC lessons; length now follows depth. Claims taken from model-made summaries of the Claude Code docs are marked *(summary)* in the lessons.
+- **Options:** Keep CC lessons short and light.
+- **Why:** Jiffy asked for the same depth and clarity as the main lectures.
+- **Revisit if:** CC lessons crowd out project time; the CC track is the first thing to trim (see `PLAN.md`).
+
+## 2026-11-22: Added CC00, a from-zero Claude Code getting-started lesson
+- **Decision:** New lesson `docs/lectures/cc/CC00-getting-started.md` precedes CC01. It covers the desktop app and terminal, sessions, prompts, permission prompts, stopping and undoing, modes and plan mode, slash commands, `@` and `!`, and the full session routine. Suggested order: CC00, lecture 00, CC01, CC02, lecture 01.
+- **Options:** Fold the basics into CC01; point to the official quickstart only.
+- **Why:** Jiffy is new to Claude Code; later lessons assume these mechanics.
+- **Revisit if:** The desktop app's labels change; parts of CC00 come from summarised docs and are marked *(summary)*.
+
+## 2026-12-18: Removed the playbook
+- **Decision:** No more running Claude Code cheat sheet. Removed the playbook, the per-lesson takeaway line and the per-section "workflow reflection" line from `CLAUDE.md`, the CC lessons, `README.md` and `PROGRESS.md`. `docs/claude-code-playbook.md` was deleted with Jiffy's OK; `BOOTSTRAP.md` is the original brief and still mentions it.
+- **Why:** Jiffy already takes notes by hand; the extra file duplicated them.
+- **Revisit if:** Hand notes become hard to find.
+
+## 2026-12-18: Exercises are optional
+- **Decision:** Lectures no longer require exercises. Learning path is reading, hand-written notes, follow-up questions in chat, and building. Existing lectures (00, 01, CC00 to CC02) keep their exercises but section 9 is now marked optional; the rules in `CLAUDE.md`, `docs/lecture-standard.md`, `README.md` and `PLAN.md` say the same. Future lectures may include a short optional section or omit it.
+- **Options:** Delete the exercises from existing lectures; keep them mandatory.
+- **Why:** Jiffy prefers notes, chat and building over exercises. Predict-first questions (lecture section 8, and the "predict, then run" rule) are optional too.
+- **Revisit if:** Concepts don't stick without practice.
+
+## 2026-12-18: v0 environment = pip + venv
+- **Decision:** Use `python -m venv .venv` and `pip install` for v0. No `uv`, no conda environment manager for the project. Dependencies stay declared in `pyproject.toml`.
+- **Options:** `uv` (fast, lock file, not installed); conda/miniconda (already on this machine under `/opt/anaconda3`).
+- **Why:** Python 3.13 satisfies `>=3.12`; venv needs no new install; the project is pure Python with pip-installable libraries.
+- **Revisit if:** A dependency needs a non-Python binary, or we want a lock file (then `uv`).
+
+## 2026-12-21: Schema v1 frozen
+- **Decision:** The models in `src/MindMap/schema.py` are version 1. Later stages build on them; any change gets its own entry here.
+- **Options:** Keep it open until the extractor exists.
+- **Why:** 35/35 tests pass and Jiffy has read the lecture and walkthrough.
+- **Revisit if:** A later stage needs a field or rule the schema cannot express.
+
+## 2026-12-21: Repeatability comes from replay, not temperature 0
+- **Decision:** Principle 8 now reads "save every model reply and replay it when the exact same request repeats". `temperature` was removed from `config/MindMap.toml`; `PLAN.md`, lecture 00, lecture 02, walkthrough 00 and the `extract.py` stub docstring match. `BOOTSTRAP.md` (original brief) still says temperature 0.
+- **Options:** Keep the old wording and pick an older model that still accepts it.
+- **Why:** Current Claude models reject non-default sampling settings (https://platform.claude.com/docs/en/about-claude/model-deprecations).
+- **Revisit if:** The API offers a repeatability setting again.
+
+## 2026-12-21: The Pydantic guide is the model for all teaching
+- **Decision:** Lectures and walkthroughs copy the style of `docs/pydantic-explained.md`: the whole idea in one minute, one growing everyday example, one new idea per section, code followed by its real output, traps and limits stated, and a cheat sheet. Flows are Mermaid flowcharts and comparisons are tables; no text-drawn diagrams. The rules are in `docs/lecture-standard.md`, and `CLAUDE.md` points to them. Lecture 02 and walkthrough 02 were rewritten to match; the spec and tests did not change.
+- **Options:** Keep the denser format and write separate guides for hard topics.
+- **Why:** Jiffy found the guide much clearer than the earlier documents.
+- **Revisit if:** Documents become too long to finish in a sitting; then split them.
+
+## 2026-12-27: The app's contact details are the project's public repository
+- **Decision:** The `User-Agent` names the project's public git repository page. No personal email address. The page must exist before the app visits a real website.
+- **Options:** An email address made for the project; Jiffy's own address.
+- **Why:** Wikimedia asks for an email address, a website or a wiki user (https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy). A repository page is a website and keeps personal details private.
+- **Revisit if:** A site asks for an email address, or the repository stays private.
+
+## 2026-12-27: Use Wikipedia's search API, following its own rules
+- **Decision:** `search` calls `/w/api.php`. `fetch` always follows `robots.txt`. For the API we follow the Robot policy: a named client with contact details, one request at a time, 5 seconds before every search, stop on 429, and no whole pages through the API.
+- **Options:** Don't use the API (type in addresses by hand until another search provider is chosen).
+- **Why:** The Robot policy (https://wikitech.wikimedia.org/wiki/Robot_policy) sets limits for robots using this API, and the API guidelines require no permission in advance. `robots.txt` closes `/w/`, and no page read says outright that API users are exempt, so this is our interpretation.
+- **Revisit if:** Wikimedia says otherwise, blocks us or changes its rules, or a run needs many more searches.
+
+## 2026-12-27: Download with httpx for v0
+- **Decision:** `fetch` uses `httpx`, one page at a time.
+- **Options:** Several at once with async `httpx`; Scrapy; Crawlee; Crawl4AI; Firecrawl (compared in lecture 03, section 6).
+- **Why:** At this size, polite waiting is the limit, not the library. The code stays small enough to read in full.
+- **Revisit if:** Runs need many sites or hundreds of pages (see "Future initiatives" in `PLAN.md`).

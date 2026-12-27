@@ -1,0 +1,33 @@
+# Central config. Nothing here is a verified price or limit: check current docs before relying on any value.
+
+[model]
+# Set in section 02 after checking the current Anthropic model docs. Never hardcode a name elsewhere.
+name = ""
+
+[budget]
+# Hard limits per run. All spending is OFF until you set max_usd above 0 and say "run".
+max_steps = 30
+max_pages = 40
+max_usd = 0.0
+max_seconds = 600
+
+[politeness]
+seconds_between_requests = 2.0
+respect_robots_txt = true
+
+# Trust tiers: 1 = most trusted. Suggested starting order from the brief.
+[trust_tiers]
+1 = "official reference, standards, government, university"
+2 = "Wikipedia and Wikidata"
+3 = "professional-society glossaries and explainers"
+4 = "textbook chapters and lecture notes"
+5 = "general web articles"
+6 = "scholarly databases (e.g. OpenAlex): people and landmark works"
+7 = "topic datasets (Kaggle, Hugging Face)"
+
+# The ONLY sites the app may contact. Add entries deliberately (section 03).
+[sources]
+allowed_domains = [
+    "en.wikipedia.org",
+    "www.wikidata.org",
+]
