@@ -1,5 +1,10 @@
 {
   "name": "Example Inventor",
-  "why_they_matter": "Built an early pedal-powered bicycle.",
-  "source_urls": ["https://example.org/bicycle-overview"]
+  "why_they_matter": [
+    {
+      "statement": "Built an early pedal-powered bicycle.",
+      "source_url": "https://example.org/bicycle-overview",
+      "excerpt": "Example Inventor built an early bicycle with pedals"
+    }
+  ]
 }

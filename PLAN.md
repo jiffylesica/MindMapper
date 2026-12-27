@@ -7,7 +7,7 @@
 4. **Each stage works alone:** plain functions callable from a REPL or test, no agent, no network.
 5. **The agent only chooses** which tool next and when to stop. Delete the agent and the pipeline still works.
 6. **Hard budgets:** steps, pages, dollars, wall-clock; hitting one stops the run and is traced.
-7. **No claim without a source:** (statement, URL, excerpt) triple; excerpt not in the cleaned text → claim dropped. Plain string logic, written by Jiffy.
+7. **No claim without a source:** (statement, URL, excerpt) triple; excerpt not in the cleaned text → claim dropped. Plain string logic, no LLM.
 8. **Determinism where possible:** save every model reply and replay it when the exact same request repeats.
 
 ## Architecture
@@ -23,11 +23,11 @@ Status: ☐ not started · ◐ in progress · ☑ done
 | # | Section | Status |
 |---|---|---|
 | 00 | Orientation: the whole system | ◐ lecture written |
-| 01 | Ontology schema (`schema.py`, freeze v1) | ☑ frozen 2026-12-21 |
+| 01 | Ontology schema (`schema.py`) | ☑ v1 frozen 2026-12-21; v2 2026-12-27 |
 | 02 | Talking to an LLM, keeping receipts (client wrapper, `trace.py`) | ◐ code written, 57/57 tests pass; no real call yet (no API key) |
 | 03 | Getting pages from the web (search, fetch, read) | ◐ code written, 34/34 tests pass; no real visit yet (needs a public repository page) |
-| 04 | Extraction | ☐ |
-| 05 | Verify and merge | ☐ |
+| 04 | Extraction | ◐ code written, 19/19 tests pass; instructions not yet tried on a real model (no API key) |
+| 05 | Verify and merge | ◐ code written, 50/50 tests pass; not yet tried on a real model's answers |
 | 06 | Graph, ranking, rings | ☐ |
 | 07 | The viewer (`MindMap.html`) | ☐ |
 | 08 | The agent loop (**first end-to-end run: the milestone that matters most**) | ☐ |
@@ -78,9 +78,12 @@ Fine-tuning · LangGraph port · embeddings-based merging beyond §05 · deploym
   - *Rules per site:* trust tier, source type, waiting time, and terms and licence. The allowlist needs a new design, since a web search can return any site.
   - *`robots.txt`:* replace Python's reader, which misses wildcard rules, for example with Protego.
   - *Decide with evidence:* use the diary to see whether time goes on waiting, downloading or the model.
+- **Smarter merging** (decided with Jiffy, 2026-12-27). v0 merges concepts by name and stated aliases only, and never sets `contested`.
+  - *Embeddings:* find concepts that mean the same but share no name. Needs a new dependency or service, and a way to explain each merge.
+  - *Contested concepts:* have a model compare definitions and quote the parts that clash.
 
 ## Lecture format
-See `docs/lecture-standard.md` (16 parts in order, each concept with four labelled parts, optional exercises with worked examples and answer keys).
+See `docs/lecture-standard.md`: a short main file plus a folder of parts, each part answering one question.
 
 ## v0 definition of done
 See BOOTSTRAP.md §8.

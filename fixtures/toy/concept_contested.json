@@ -1,11 +1,14 @@
 {
   "name": "gear",
-  "other_names": ["speed setting"],
+  "other_names": [
+    "speed setting"
+  ],
   "ring": "inner",
   "importance": 0.6,
   "definitions": [
     {
       "text": "A gear is a toothed wheel that passes the pedalling motion along the chain.",
+      "excerpt": "a toothed wheel that passes the pedalling motion along the chain",
       "source_url": "https://example.org/repair-glossary",
       "said_by": "Mechanic A",
       "said_on": null,
@@ -13,6 +16,7 @@
     },
     {
       "text": "A gear is a setting that decides how far the bicycle moves for each turn of the pedals.",
+      "excerpt": "the gear decides how far the bicycle moves for each turn of the pedals",
       "source_url": "https://example.org/riding-guide",
       "said_by": "Coach B",
       "said_on": "2019-01-01",

@@ -127,3 +127,45 @@ Template: Date / Decision / Options considered / Why / What would make me revisi
 - **Options:** Several at once with async `httpx`; Scrapy; Crawlee; Crawl4AI; Firecrawl (compared in lecture 03, section 6).
 - **Why:** At this size, polite waiting is the limit, not the library. The code stays small enough to read in full.
 - **Revisit if:** Runs need many sites or hundreds of pages (see "Future initiatives" in `PLAN.md`).
+
+## 2026-12-27: Lectures and walkthroughs become a main file plus parts
+- **Decision:** Each lecture and walkthrough has a short main file and a folder of parts. Each part answers one question, follows it to a real conclusion, and leads to the next. The fixed list of 16 sections and the four labelled parts per concept are dropped. Rules in `docs/lecture-standard.md`; `CLAUDE.md` matches. Lecture 04 and its tests walkthrough were rewritten this way.
+- **Options:** Keep single files and only improve the writing.
+- **Why:** Jiffy found the first version of lecture 04 cryptic, arbitrarily divided, inconclusive (prompt injection was named but not worked through), and overwhelming as one long file.
+- **Revisit if:** Jumping between files becomes a nuisance.
+
+## 2026-12-27: What the extractor collects
+- **Decision:** Concepts are ideas, methods, devices and measures, at most 15 per page. Companies, products, places and events are left out. People are included only if the page says they shaped the topic.
+- **Options:** Include companies and events; let the model decide what counts.
+- **Why:** The map is for newcomers, who need the ideas first. Jiffy left the choice to Claude's judgement. The rule is in `SYSTEM_PROMPT` in `extract.py`.
+- **Revisit if:** Checking real pages by hand shows that useful items are missing.
+
+## 2026-12-27: Claude is the primary developer
+- **Decision:** Claude writes the code, tests, lectures and walkthroughs. Jiffy directs the work, makes the design decisions, and writes code by hand only when they say so. Everything else in the teaching contract stays. Changed in `CLAUDE.md`, `README.md` and `PLAN.md` (principle 7 no longer says "written by Jiffy"). `BOOTSTRAP.md` keeps the original brief.
+- **Options:** Keep asking for each file separately (how sections 01 to 04 were built).
+- **Why:** Jiffy's instruction. The promise is unchanged: they must be able to explain every file.
+- **Revisit if:** Reading alone isn't enough to explain the code.
+
+## 2026-12-27: Merge by name and stated aliases
+- **Decision:** Two concepts are the same if their names match apart from capitals, hyphens or spacing, or if a page gives one name as another name for the other. An alias that fits two concepts is left unmerged and noted in the trace.
+- **Options:** Same name only; also similar meaning, using embeddings.
+- **Why:** Free, repeatable and easy to explain. Jiffy expects to use embeddings later (see "Future initiatives" in `PLAN.md`).
+- **Revisit if:** Real runs show many duplicates that share no name.
+
+## 2026-12-27: v0 doesn't guess whether a concept is contested
+- **Decision:** Merge keeps every definition side by side and leaves `contested` false.
+- **Options:** Let a model compare the definitions; flag definitions that share few words.
+- **Why:** Plain code sees different wording, not different meaning. A model's judgement costs money and can't be fully checked.
+- **Revisit if:** Real maps show disagreements that a reader would miss.
+
+## 2026-12-27: Schema v2 keeps the proof
+- **Decision:** `Definition` gets a required `excerpt`. `Person.why_they_matter` becomes a list of `Claim`s (statement, address, quote), and `source_urls` goes, because each claim has its address.
+- **Options:** Keep v1, and show only the page's address for definitions and people.
+- **Why:** The definition of done asks for a source *and* an excerpt for every claim. v1 would have lost the quote after checking it. No real run had been saved, so nothing breaks.
+- **Revisit if:** A later stage needs something the schema can't express.
+
+## 2026-12-27: What counts as proof
+- **Decision:** A quote must have at least 3 words, and all its words and signs must be on the saved page in the same order, without gaps. Forgiven: capitals, spacing, footnote marks such as `[1]`, and the style of quote marks and dashes. Not forgiven: anything else, including commas and `[citation needed]`. The page's own words replace the model's. Other names, speakers and people must be named on the page.
+- **Options:** Letter for letter (loses honest quotes, and accepts "made with" inside "made without"); a similarity score (can't be explained as a reason).
+- **Why:** A lost card is a smaller problem than a false one, and every rejection is in the diary. Claude's choice, within principle 7.
+- **Revisit if:** The first real pages lose good cards to one small habit of the model.

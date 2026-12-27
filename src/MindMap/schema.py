@@ -55,6 +55,7 @@ class Source(StrictModel):
 
 class Definition(StrictModel):
     text: str = Field(min_length=1)
+    excerpt: str = Field(min_length=1)  # the page's own words that support the text
     source_url: WebAddress
     said_by: str | None = None
     said_on: datetime.date | None = None
@@ -94,8 +95,7 @@ class Concept(StrictModel):
 
 class Person(StrictModel):
     name: str = Field(min_length=1)
-    why_they_matter: str = Field(min_length=1)
-    source_urls: list[WebAddress] = Field(min_length=1)
+    why_they_matter: list[Claim] = Field(min_length=1)  # each reason carries its source
 
 
 class Link(StrictModel):

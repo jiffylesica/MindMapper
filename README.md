@@ -2,18 +2,19 @@
 
 You type a topic; a small set of agents researches it and produces a **sourced graph map** of the field (core concepts in the middle, themes and methods around them, people and landmark reading on the outside). Every claim links to a source; unsupported claims are dropped. Build topic: **AI in energy**. Lectures and toy examples use simple everyday things (bicycles, kitchens, libraries), in plain English.
 
-This is not a course. You **build the product yourself** and learn each concept from a lecture written just before you need it. Claude Code is your **lecturer and code reviewer**, not the builder. Goal: you can explain every file, prompt, agent decision and number ("no black boxes").
+Claude Code is the **primary developer and your lecturer**. You direct the work and make the design decisions, and you learn each concept from a lecture and a walkthrough of the real code. Goal: you can explain every file, prompt, agent decision and number ("no black boxes").
 
 ## How you and Claude Code work together
 
 | You | Claude Code |
 |---|---|
-| Write the MindMap code (`src/MindMap/`) | Writes lectures, tests, fixtures, stubs, config, walkthroughs |
-| Say "write X" when you want code written for you | Writes X, **with a walkthrough**, for that piece only |
-| Predict before running; explain back | Asks you to predict; reviews your code (doesn't rewrite it) |
+| Choose what to work on | Writes the lecture, tests, code and walkthroughs for that section |
+| Make the design decisions | Explains the options, recommends one, and asks before building on it |
+| Read, ask questions, explain back | Answers, and improves the documents where they were unclear |
+| Say so when you want to write a piece yourself | Leaves it to you, gives hints, and reviews your code (doesn't rewrite it) |
 | Approve changes to guardrail files | Asks before touching `AGENT_GUIDELINES.md`, `.claude/settings.json`, `.gitignore` |
 
-When you're stuck, Claude uses a **hint ladder**: guiding question, nudge, pointer to docs, then (only after you've tried) a snippet of 10 lines or fewer on toy data. A clear "write `fetch.py`" skips the ladder.
+If you write a piece yourself and get stuck, Claude uses a **hint ladder**: guiding question, nudge, pointer to docs, then a snippet of 10 lines or fewer on toy data.
 
 ## Your routine
 
@@ -29,16 +30,16 @@ claude
 ```
 
 2. Say: **"start session"** (or anything similar). `CLAUDE.md` tells Claude to read `AGENT_GUIDELINES.md`, `PROGRESS.md` and the tail of `DECISIONS.md`, confirm where you are, and ask what you want to do today.
-3. Pick one task: "next lecture", "I'm working on lecture 01, here's my code", "write X", or a Claude Code craft lesson.
+3. Pick one task: "next section", a question about something you read, or a Claude Code craft lesson.
 
 ### Working through a section
 1. Read `docs/lectures/NN-name.md` (it ends with an explain-back checklist).
 2. The "predict first" questions and the exercises are optional; take your own notes and ask follow-up questions in chat instead if you prefer.
-3. Write the code. Run the section's tests (see below). Predicting the result first is optional.
-4. Show Claude your code for review. Ask for a hint if stuck.
-5. Read the matching `docs/walkthroughs/` file for any code Claude wrote.
+3. Settle the design decisions Claude asks about.
+4. Run the section's tests (see below). Predicting the result first is optional.
+5. Read the matching `docs/walkthroughs/` files for the code and the tests.
 6. Tick the explain-back items in `PROGRESS.md` only when you can answer them aloud.
-7. Say "next lecture" to get the next one (lectures are written just in time).
+7. Say "next section" to go on (lectures are written just in time).
 
 ### Ending a session
 Ask Claude to wrap up. It updates `PROGRESS.md` (and `DECISIONS.md` if a real decision was made) and tells you in one line what it changed. Then `/clear` or just close the session; the next session recovers everything from those files, not from chat memory.
@@ -64,8 +65,6 @@ uv run pytest
 
 Until then, a plain `python3 -m pytest` works for the schema tests if `pydantic` and `pytest` are installed. Optional: copy `.env.example` to `.env` and fill in keys **yourself**; Claude never reads or fills `.env`.
 
-**Section 01 right now:** `tests/test_schema.py` fails with an ImportError until you write `src/MindMap/schema.py`. That is intended.
-
 ## Safety and containment
 - Rules: `AGENT_GUIDELINES.md` (repo-only work, no secrets, no spending, no global installs). It includes a table of what is enforced by tooling and what is only advisory.
 - Enforcement: `.claude/settings.json` has permission rules (allow / ask / deny) and a sandbox setting. The strongest option is a dev container with only this repo mounted; ask for a Dockerfile if you want one.
@@ -89,22 +88,22 @@ MindMapper/
 ├── config/MindMap.toml        # model name, budgets, politeness, trust tiers, allowed sites
 ├── docs/
 │   ├── lecture-standard.md       # the quality bar every lecture must meet
-│   ├── lectures/                 # one lecture per section (00, 01 written so far)
+│   ├── lectures/                 # one lecture per section (00 to 05 written so far)
 │   │   └── cc/                   # Claude Code lessons (CC00 getting started, CC01, CC02 so far)
 │   └── walkthroughs/             # step-by-step explanations of every file Claude wrote
 ├── src/MindMap/
-│   ├── schema.py              # section 01: YOU write the models
+│   ├── schema.py              # section 01: the models
 │   ├── trace.py               # section 02
 │   ├── cli.py                 # `MindMap run "<topic>"`
 │   ├── tools/                 # search.py fetch.py read.py extract.py   (§03–04)
 │   ├── pipeline/              # verify.py merge.py graph.py rank.py explain.py   (§05–06)
 │   └── agent/                 # loop.py budget.py   (§08)
-├── tests/                     # acceptance tests (red until you implement)
+├── tests/                     # acceptance tests
 ├── fixtures/toy/              # toy JSON data (bicycle theme) for tests and examples
 ├── eval/                      # answer key (§09); keep its sources away from the tool
 └── runs/                      # one folder per run (gitignored)
 ```
-Everything under `src/MindMap/` except what you've written is currently a **stub**: signatures and docstrings, body `raise NotImplementedError`.
+Sections 01 to 05 are written. `cli.py`, `graph.py`, `rank.py`, `explain.py` and the files in `agent/` are still **stubs**: signatures and docstrings, body `raise NotImplementedError`.
 
 ## What gets saved where
 - **Between sessions:** `PROGRESS.md` (where you are), `DECISIONS.md` (why), lectures, walkthroughs. Chat history is not memory.
@@ -114,11 +113,11 @@ Everything under `src/MindMap/` except what you've written is currently a **stub
 | # | Section | Status |
 |---|---|---|
 | 00 | Orientation: the whole system | lecture written |
-| 01 | Ontology schema | lecture + failing tests written |
-| 02 | LLM client and trace | not started |
-| 03 | Search, fetch, read | not started |
-| 04 | Extraction | not started |
-| 05 | Verify and merge | not started |
+| 01 | Ontology schema | code written |
+| 02 | LLM client and trace | code written, no real call yet |
+| 03 | Search, fetch, read | code written, no real visit yet |
+| 04 | Extraction | code written, not tried on a real model yet |
+| 05 | Verify and merge | code written |
 | 06 | Graph, ranking, rings | not started |
 | 07 | Viewer | not started |
 | 08 | Agent loop (first end-to-end run) | not started |

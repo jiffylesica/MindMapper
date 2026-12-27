@@ -1,6 +1,6 @@
 # Walkthrough 01: schema tests and toy fixtures
 
-Covers `tests/test_schema.py` and `fixtures/toy/`. The code being tested is explained in `docs/walkthroughs/01-schema.md`. All 37 tests pass (checked 2026-12-21).
+Covers `tests/test_schema.py` and `fixtures/toy/`. The code being tested is explained in `docs/walkthroughs/01-schema.md`. All 38 tests pass (checked 2026-12-27).
 
 In the flowcharts, blue is data, purple is work being done, green is a good result and red is a failure.
 
@@ -34,14 +34,14 @@ flowchart TD
 | A spoiled note | The fixture with one change |
 | "Refused!" | `ValidationError` |
 
-### The 37 checks at a glance
+### The 38 checks at a glance
 
 | Group | What it promises | Tests |
 |---|---|---|
 | 1 | Fixed lists hold exactly the right answers | 3 |
 | 2 | Good data is accepted and survives saving | 9 |
 | 3 | A bad concept is refused | 7 |
-| 4 | A bad definition or source is refused, every allowed tier limit is accepted, and dates are read properly | 10 |
+| 4 | A bad definition or source is refused, every allowed tier limit is accepted, and dates are read properly | 11 |
 | 5 | Nothing gets in without a source, and links make sense | 8 |
 
 ## 2. Block by block
@@ -330,6 +330,16 @@ def test_definition_without_source_url_rejected():
 *Spoiled:* the source is removed completely. `del` deletes a key. (`|` can only add or replace.)
 
 ```python
+def test_definition_without_excerpt_rejected():
+    data = load("definition_valid.json")
+    del data["excerpt"]
+    with pytest.raises(ValidationError):
+        Definition.model_validate(data)
+```
+
+*Spoiled:* the quote is removed. This test came with version 2. If someone made `excerpt` optional, definitions without proof could reach the map, and only this test would notice.
+
+```python
 def test_source_url_must_be_http_or_https():
     with pytest.raises(ValidationError):
         Source.model_validate(load("source_valid.json") | {"url": "ftp://example.org/x"})
@@ -365,12 +375,12 @@ def test_claim_needs_all_three_parts_non_empty(field):
 *Spoiled:* each part of the claim in turn is made empty. In `{field: ""}`, `field` has no quotes, so Python uses its value: first `"statement"`, then `"source_url"`, then `"excerpt"`.
 
 ```python
-def test_person_needs_at_least_one_source():
+def test_person_needs_at_least_one_sourced_reason():
     with pytest.raises(ValidationError):
-        Person.model_validate(load("person_valid.json") | {"source_urls": []})
+        Person.model_validate(load("person_valid.json") | {"why_they_matter": []})
 ```
 
-*Spoiled:* a person with an empty list of sources.
+*Spoiled:* a person with an empty list of reasons. Each reason is a `Claim`, so "at least one reason" also means "at least one source and one quote".
 
 ```python
 def test_link_carries_a_claim():
@@ -413,11 +423,11 @@ Eight small files in `fixtures/toy/`. Everything in them is invented, and `examp
 | File | What it holds |
 |---|---|
 | `source_valid.json` | A bicycle overview page, tier 2 |
-| `definition_valid.json` | What a brake is, according to one source |
+| `definition_valid.json` | What a brake is, according to one source, with its quote |
 | `claim_valid.json` | "A brake slows a bicycle...", with its quote |
 | `concept_valid.json` | *Brake*: core, one definition, a plain-English text |
 | `concept_contested.json` | *Gear*: two different definitions |
-| `person_valid.json` | An invented inventor |
+| `person_valid.json` | An invented inventor, with one reason and its quote |
 | `link_valid.json` | *Brake* is part of *bicycle* |
 | `field_summary_valid.json` | Bicycles in one sentence |
 

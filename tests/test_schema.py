@@ -144,6 +144,13 @@ def test_definition_without_source_url_rejected():
         Definition.model_validate(data)
 
 
+def test_definition_without_excerpt_rejected():
+    data = load("definition_valid.json")
+    del data["excerpt"]
+    with pytest.raises(ValidationError):
+        Definition.model_validate(data)
+
+
 def test_source_url_must_be_http_or_https():
     with pytest.raises(ValidationError):
         Source.model_validate(load("source_valid.json") | {"url": "ftp://example.org/x"})
@@ -167,9 +174,9 @@ def test_claim_needs_all_three_parts_non_empty(field):
         Claim.model_validate(load("claim_valid.json") | {field: ""})
 
 
-def test_person_needs_at_least_one_source():
+def test_person_needs_at_least_one_sourced_reason():
     with pytest.raises(ValidationError):
-        Person.model_validate(load("person_valid.json") | {"source_urls": []})
+        Person.model_validate(load("person_valid.json") | {"why_they_matter": []})
 
 
 def test_link_carries_a_claim():

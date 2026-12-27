@@ -1,24 +1,65 @@
-# Lecture standard
+# Lecture and walkthrough standard
 
-This is the quality bar for every file in `docs/lectures/`, `docs/walkthroughs/` and `docs/lectures/cc/`. It exists because a lecture that is short, vague, or has exercises you can't start has failed, however neat it looks. Before delivering a lecture, check it against the checklist at the bottom.
+This is how lectures (`docs/lectures/`), walkthroughs (`docs/walkthroughs/`) and Claude Code lessons (`docs/lectures/cc/`) are written. **Reread it before writing one, and check the result against the list at the end.**
 
-## The teaching style (the model to copy: `docs/pydantic-explained.md`)
-Jiffy confirmed on 2026-12-21 that this guide is how teaching should work here. Before writing anything, reread its sections 1 to 5 and match them. In short: **break it down, build up gradually, show it.**
+**Models to copy:** `docs/pydantic-explained.md` for building up an idea slowly, and `docs/lectures/04-extraction.md` with its folder for the structure.
 
-1. **Start with the whole idea in one minute.** One everyday picture, one flowchart, and a table matching each part of the picture to its technical name. Everything later adds detail to that picture.
-2. **Show the problem before the tool.** Let the reader see what goes wrong without it.
-3. **One running example that grows.** Start with the smallest version and add one thing at a time. Keep the same everyday picture throughout; don't switch analogies in every section. Choose a picture from the reader's own life whose parts match the code almost one to one (texting a paid tutor worked as the picture for a paid model call; a shop till was rejected as hard to relate to).
-4. **One new idea per section.** If a section needs two new ideas, split it.
-5. **Code, then its real output, then a line-by-line reading.** Show failures as well as successes.
-6. **Use visuals wherever something flows, branches, nests or is compared.** Mermaid flowcharts for flows and structures; tables for comparisons and for the parts of a message. **No text-drawn box diagrams**: they were tried and were hard to read. Aim for 8 boxes or fewer per flowchart, with short labels. Never name a box with a word Mermaid reserves (`call`, `click`, `href`, `end`, `style`, `class`, `graph`, `subgraph`, `default`): `call` broke two charts in lecture 02.
-7. **Keep colours consistent:** blue is data, purple is work being done, green is a good result, red is an error or a stop. Say so once near the top.
-8. **Name the traps.** Where a reader is likely to be misled, say so directly and show the surprise.
-9. **Say what it does *not* do.** Every tool or piece of code has limits; list them.
-10. **Finish by putting it together:** one complete example, a cheat sheet, and a few quick optional questions with answers.
+Changed on 2026-12-27, after Jiffy found the first version of lecture 04 cryptic, arbitrary in its sections, too compressed, and overwhelming as one long file. Documents written before that date still have the old, single-file form. Convert one when Jiffy asks.
 
-Sentences are short and conversational. A dense bullet that packs in several facts is a sign the idea needs its own paragraph, table or picture.
+## Who we write for
 
-**Colour block to paste at the end of each flowchart:**
+Jiffy is building something like this for the first time. They're a capable reader who knows some Python and git, but not web, AI or software-design terms. If a sentence only makes sense to someone who already knows the topic, it has failed.
+
+## Structure: a main file and a folder of parts
+
+Every lecture and walkthrough has two layers:
+
+```
+docs/lectures/04-extraction.md            the main file: short, read first
+docs/lectures/04-extraction/              its parts
+    1-ask-for-a-form.md
+    2-show-the-sentence.md
+    ...
+    reference.md                          words, code and links, only for looking up
+```
+
+**The main file** can be read in one short sitting. It says what the problem is, shows it on a concrete example, shows how the parts fit together (one flowchart and one table with links), and what we'll have at the end. It doesn't try to teach the details.
+
+**Each part** answers **one question**, and can be read in one short sitting (roughly 1,000 to 1,800 words). It has:
+1. A line with links to the overview, the previous part and the next.
+2. The question it answers, in plain words.
+3. The explanation, building up step by step.
+4. **"Where this leaves us"**: a real conclusion. What was solved, how, what is *not* solved, and where that gets handled. This leads into the next part.
+
+Number the files so that the order is clear. Give a part a name that says what it's about, not a category such as "Concepts".
+
+## How to divide the material
+
+**Divide by problem, not by topic.** Start with the simplest thing that could work. Show what goes wrong. Solve that. Show what still goes wrong. Each part exists because the one before left a problem. If you can swap two parts and nobody notices, the division is arbitrary.
+
+**Finish what you start.** Never name a problem without following it to the end: what happens, what we do about it, where in the project that happens, and what is left. Follow one concrete case all the way through. If something is handled later, say in which section, and why it's safe to wait. A table with one line per defence isn't an explanation.
+
+## How to explain
+
+1. **Write in paragraphs.** Bullets and tables are for lists and comparisons, not for explanations. If a bullet needs a second sentence to be understood, it should be a paragraph.
+2. **Say why before how.** Before showing a solution, make sure the reader feels the problem. Before showing code, say what it's going to do.
+3. **One step at a time.** Don't introduce two new things in one sentence. After a new idea, stop and look at it: show it, say what to notice, then go on.
+4. **Give the context.** When something from an earlier section comes back, remind the reader in half a sentence what it was.
+5. **Use one realistic example all the way through,** as close to the real project as possible, and the same one in the lecture, the tests and the walkthrough. Everyday topics (bread, bicycles, plants). Never energy data.
+6. **Don't force a metaphor.** First try having the reader do the task by hand; that often explains it better than any picture. Use a comparison where it makes one hard point clearer, and then let it go. If a metaphor needs its own explanation or a table of what stands for what, drop it. (Rejected so far: a shop till; a friend filling in cards for a trip.)
+7. **Show code, then its real output, then talk about it.** Run every example. Each part must run on its own.
+8. **Be honest.** Say what doesn't work, what was not tested, and what is a judgement. If an example is invented, such as a model's answer, say so.
+9. **Technical terms** come after the plain explanation, once, in bold. Collect them in `reference.md`.
+10. **Check the facts.** Anything about a library, an API, a price or a limit comes from current official documentation, with a link in `reference.md`.
+
+**Pace over quantity.** It's better to explain four things so well that they stay than to mention twelve. Leave out what the reader doesn't need yet.
+
+## Diagrams
+
+Use a flowchart where something flows, branches or has an order. Use Mermaid, never text-drawn boxes. At most about 8 boxes, short labels, and always introduced or discussed in the text.
+
+Colours: blue is data, purple is work, green is a good result, red is a problem.
+
 ```
 classDef input fill:#dbeafe,stroke:#2563eb,color:#111827
 classDef work fill:#ede9fe,stroke:#7c3aed,color:#111827
@@ -26,60 +67,35 @@ classDef good fill:#dcfce7,stroke:#16a34a,color:#111827
 classDef bad fill:#fee2e2,stroke:#dc2626,color:#111827
 ```
 
-## Principles
-1. **Depth over brevity.** Length is fine; vagueness is not. If a reader could ask "but what does that actually mean?", answer it in the lecture.
-2. **One idea, one place, four parts.** Every concept gets its own subsection with the same four labelled parts (below). Never merge plain English, technical term and example into one bullet.
-3. **Build in order.** A concept may only use ideas already explained earlier in the lecture (or in a previous lecture, named). Put a short glossary at the end.
-4. **Show real data.** Examples show the actual input and the actual output (a sentence, a table, a JSON snippet), not "text goes in, data comes out".
-5. **Exercises are optional and teachable.** Jiffy learns mainly by reading, hand-written notes, follow-up questions and building, so exercises sit in one section marked optional and nothing else depends on them. When included, every exercise says which concept section it practises, gives exact steps, shows a finished example first, states what "done" looks like, and has an answer key or checkable result. A reader must be able to start within a minute.
-6. **Answers are findable but not in the way.** Predict-first answers and exercise answer keys sit in a final "Answer key" section, so you can try before you look.
-7. **Plain English first.** Everyday words and short sentences. A technical word is introduced only after the plain description, and defined once, with how it differs from near neighbours.
-8. **Verified facts only.** Library, pricing, API or tool claims are checked against current official docs and cited; anything unchecked is labelled.
+Never name a box with a word that Mermaid reserves: `call`, `click`, `href`, `end`, `style`, `class`, `graph`, `subgraph`, `default`.
 
-## The four parts of every concept subsection
-- **In plain English:** 3 to 6 sentences with no jargon. Say what it is, what it is for, and what it is not.
-- **The technical term:** the proper name, a precise definition, and how it differs from the nearest similar term.
-- **Worked example:** a complete, concrete walk-through with real values, step by step. Everyday topics (a kitchen, a library, a bicycle), chosen to be the simplest for that idea.
-- **In this project:** exactly where the idea shows up (file, stage, test), and what would go wrong without it.
-Optional fifth part when useful: **Common confusion** (a wrong belief people have, and the correction).
+## What a lecture must contain, somewhere
 
-## Process or pipeline steps
-When a lecture explains a sequence (like the seven research steps), each step gets its own subsection with: what happens (plain English), the input (with a concrete example), the output (with the matching concrete example), which file or function does it, how it can go wrong, and which principle protects it.
+- Where we are in the project, and why we need this now.
+- The exact description of what will be built, as a short section in the part about building. A reader must be able to write the code from it.
+- The choices we made, what we gave up, and which choices are Jiffy's.
+- The order to build it in, with the number of tests that should fail after each step.
+- What is still unsolved at the end.
+- A few questions to check yourself (optional, no answers needed if the text gives them).
 
-## Exercise format (for the optional exercises section)
-Each exercise has these labelled parts:
-- **Practises:** which concept sections it uses.
-- **Time and tools:** minutes, and what you need (browser, text file, Python).
-- **Goal:** one sentence.
-- **Worked example first:** a finished mini version on a different topic, so the target is visible.
-- **Your task:** numbered, concrete steps; any data needed is provided in the lecture, not left for the reader to invent.
-- **What "done" looks like:** a checkable description or a table to match.
-- **Stuck?** Rung 1 and 2 of the hint ladder, specific to this exercise.
-Order exercises from "copy the pattern" to "vary it" to "apply it on your own", and end with a task that connects to the MindMap.
-
-## Required order of a lecture file
-1 Where this fits · 2 What you'll be able to explain afterward · 3 The whole idea in one minute (picture, flowchart, matching table, and the problem it solves) · 4 Prerequisites and words to know · 5 Concepts (each with the four parts) · 6 How the pros do it / design options · 7 The spec (what you will build or understand, exactly) · 8 Predict first (optional) · 9 Optional exercises · 10 Apply to the MindMap · 11 Hint ladder · 12 Pitfalls · 13 Explain-back checklist · 14 Cheat sheet and glossary · 15 Further reading (links checked to resolve) · 16 Answer key.
+Exercises are optional. Leave them out unless they really help. Nothing may depend on them.
 
 ## Walkthroughs
-Walkthroughs keep the five parts listed in `CLAUDE.md`, taught in the style above:
-- Part 1 is the whole idea in one minute, with a flowchart and a matching table.
-- Before the block-by-block part, teach any Python syntax the code relies on, using tiny runnable examples.
-- Group the blocks by the job they do, not just by file order, and introduce each group with the question it answers.
-- Every block is still quoted exactly, and none is skipped.
-- Tests are explained as promises, slowly (model: groups 2 to 7 of `docs/walkthroughs/02-llm-tests.md`). Short bullets were tried and were not enough.
-  - Each group opens with what it is about, why its tests belong together, what could go wrong, and when they pass.
-  - Each test gets its own heading and four parts: the story (everyday words), the code (exact), "slowly" (step by step with real values), and "if your code gets it wrong" (likely mistakes and the real message each one produces).
 
-## Pre-delivery checklist
-- [ ] It opens with the whole idea in one minute: everyday picture, flowchart, matching table.
-- [ ] One running example grows through the document, one new idea per section.
-- [ ] Flows, branches and structures are Mermaid flowcharts; there are no text-drawn diagrams.
-- [ ] Traps and limits ("what it does not do") are stated.
-- [ ] Every concept has the four labelled parts, each substantial.
-- [ ] Every process step has input, output, file, failure and principle.
-- [ ] Every example shows real values.
-- [ ] (If exercises are included) every exercise has all seven labelled parts and a worked example.
-- [ ] (If included) every exercise's data is in the lecture or a named fixture.
-- [ ] Every predict-first question and optional exercise has an answer-key entry.
-- [ ] Toy code snippets were actually run; library facts are cited.
-- [ ] Exercises, if any, are marked optional and nothing later depends on them.
+A walkthrough explains code that exists. Its main file says what the code (or tests) is for, how the pieces fit, how to run it, and what a good result does *not* prove.
+
+- Divide the parts by what the code does, not by its order in the file. A short file can stay in one document.
+- Quote every block exactly, and leave none out. Update the walkthrough in the same turn as the code.
+- For each block: what it's for, then a slow reading, then why it's done this way (with one alternative we rejected), and the traps.
+- **Tests:** for each one, what could go wrong in real life, the code, a slow reading, and what you'd see if it fails (real messages, from deliberately broken code).
+
+## Before handing it over
+
+- [ ] The main file is short, and someone who reads only that knows what this is about.
+- [ ] Each part answers one question and ends with a real conclusion.
+- [ ] Each problem that's mentioned is followed to the end.
+- [ ] The parts are in this order for a reason that you can say in one sentence.
+- [ ] No explanation is squeezed into a bullet or a table cell.
+- [ ] The same realistic example runs through the lecture, the tests and the walkthrough.
+- [ ] Someone who doesn't know the topic would understand each paragraph.
+- [ ] All code was run, all quotes are exact, all charts parse, and all links work.

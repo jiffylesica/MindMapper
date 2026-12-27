@@ -2,7 +2,7 @@
 
 Standard: `docs/lecture-standard.md`. Read lecture 00 first. Plan for 3 to 5 hours of reading, notes and building.
 
-**Where things stand:** `schema.py` is written, all 37 tests pass, and version 1 was frozen on 2026-12-21. So read this lecture as the explanation of *why* that file looks the way it does. For more on Pydantic alone, see `docs/pydantic-explained.md`.
+**Where things stand:** `schema.py` is written, all 38 tests pass, and version 1 was frozen on 2026-12-21. Version 2 followed on 2026-12-27: definitions and people now keep the quote that proves them (see 5.15). So read this lecture as the explanation of *why* that file looks the way it does. For more on Pydantic alone, see `docs/pydantic-explained.md`.
 
 Every example was run on Pydantic 2.14.4, and its real output is shown. Long error messages also end with a help link, which is left out. The examples build on each other, so use one Python session from top to bottom.
 
@@ -24,7 +24,7 @@ flowchart TD
 
 - **This section:** `src/MindMap/schema.py`, which describes every kind of record the app passes around.
 - **Why now:** every later stage uses these shapes. Decide them once, test them, then build on them.
-- **The checks:** `tests/test_schema.py` (37 tests), with toy data in `fixtures/toy/`.
+- **The checks:** `tests/test_schema.py` (38 tests), with toy data in `fixtures/toy/`.
 
 ## 2. What you'll be able to explain afterward
 
@@ -518,6 +518,8 @@ Python first sets `date` to `None`, then reads the type `date | None`, and finds
 
 **In this project.** Version 1 was frozen on 2026-12-21.
 
+Version 2 came on 2026-12-27, and it's a real example of the second row in the table. When we planned section 05, we noticed that a `Definition` had no box for its quote. We would have checked the quote and then lost it. So `excerpt` was added as a *required* box, and `Person` now holds a list of `Claim`s instead of one text and a list of addresses. Anything saved in the old form no longer loads. That was fine, because no real run had been saved yet. A year later, it would have hurt.
+
 ## 6. How the pros do it: design options
 
 | Option | Good | Bad |
@@ -550,11 +552,11 @@ Two smaller choices are worth understanding:
 | Model | Required | Can be skipped (default) | Extra rules | Why |
 |---|---|---|---|---|
 | `Source` | `title`, `url`, `trust_tier`, `source_type` | `date` (None) | url starts with http:// or https:// | A source needs a real web address; many pages have no date |
-| `Definition` | `text`, `source_url`, `trust_tier` | `said_by`, `said_on` (None) | Same url rule | Every definition belongs to a source |
+| `Definition` | `text`, `excerpt`, `source_url`, `trust_tier` | `said_by`, `said_on` (None) | Same url rule | Every definition belongs to a source, and shows its proof |
 | `PlainEnglish` | `text` | `readability_score` (None) | | The score is worked out later |
 | `Claim` | `statement`, `source_url`, `excerpt` | | Same url rule; none may be empty | Principle 7 |
 | `Concept` | `name` | `other_names`, `definitions` (empty lists), `ring`, `plain_english` (None), `importance` (0.0), `contested` (False) | importance 0 to 1; the two cross-field rules in 5.12 | Extract creates it before rank fills it in |
-| `Person` | `name`, `why_they_matter`, `source_urls` | | At least one source | No claim about a person without a source |
+| `Person` | `name`, `why_they_matter` (a list of `Claim`s) | | At least one claim | No claim about a person without a source and a quote |
 | `Link` | `from_concept`, `to_concept`, `link_type`, `claim` | | Can't join a concept to itself | A relationship is a claim too |
 | `FieldSummary` | `text`, `core_concepts` | | At least one core concept | It is written from the core concepts |
 
@@ -577,11 +579,11 @@ Two smaller choices are worth understanding:
 | `test_unknown_field_is_rejected` | `extra="forbid"` |
 | `test_trust_tier_range_on_definition`, `test_trust_tier_range_on_source` (2 cases each) | Tiers outside 1 to 7 are refused |
 | `test_lowest_and_highest_trust_tiers_are_accepted` (2 cases) | Tiers 1 and 7 are allowed |
-| `test_definition_without_source_url_rejected` | A required field |
+| `test_definition_without_source_url_rejected`, `test_definition_without_excerpt_rejected` | Required fields |
 | `test_source_url_must_be_http_or_https`, `test_source_type_must_be_known` | URL pattern; enum |
 | `test_source_date_is_parsed_to_a_date` | Dates are parsed |
 | `test_claim_needs_all_three_parts_non_empty` (3 cases) | Principle 7 |
-| `test_person_needs_at_least_one_source`, `test_link_carries_a_claim` | Sources are required |
+| `test_person_needs_at_least_one_sourced_reason`, `test_link_carries_a_claim` | Sources are required |
 | `test_link_type_must_be_one_of_four`, `test_link_cannot_point_at_itself` | Enum; cross-field rule 3 |
 | `test_field_summary_needs_core_concepts` | The list isn't empty |
 
@@ -590,11 +592,11 @@ Two smaller choices are worth understanding:
 | Stage | What you add | Failed | Passed |
 |---|---|---|---|
 | 0 | Nothing | Import error, no tests run | |
-| A | The three enums, and all eight models left empty | 26 | 11 |
-| B | Fields and types | 17 | 20 |
-| C | Constraints | 4 | 33 |
-| D | `extra="forbid"` | 3 | 34 |
-| E | The three cross-field rules | 0 | 37 |
+| A | The three enums, and all eight models left empty | 27 | 11 |
+| B | Fields and types | 17 | 21 |
+| C | Constraints | 4 | 34 |
+| D | `extra="forbid"` | 3 | 35 |
+| E | The three cross-field rules | 0 | 38 |
 
 **A lesson from stage A.** Empty models pass 11 tests, including all 8 round trips. A card with no boxes loses nothing that it noticed. Always ask what a passing test really *proves*.
 
@@ -727,7 +729,7 @@ class Pet(BaseModel):
 - **Time and tools:** 20 minutes. Open `tests/test_schema.py`.
 - **Goal:** read tests as a specification before you write code.
 - **Worked example first.** `test_trust_tier_range_on_source` runs with `bad` set to 0 and then 8. Each time it builds a Source from the valid fixture but with that tier, and expects a `ValidationError`. Rule protected: tier must be 1 to 7. Why 0 and 8 and not 100? They're just outside the allowed range, where off-by-one mistakes hide.
-- **Your task:** for each of these five tests, write: (1) what it starts from, (2) the one change it makes, (3) the rule it protects, (4) the Pydantic feature you'd use. Tests: `test_empty_name_rejected`, `test_unknown_field_is_rejected`, `test_contested_needs_at_least_two_definitions`, `test_link_cannot_point_at_itself`, `test_person_needs_at_least_one_source`.
+- **Your task:** for each of these five tests, write: (1) what it starts from, (2) the one change it makes, (3) the rule it protects, (4) the Pydantic feature you'd use. Tests: `test_empty_name_rejected`, `test_unknown_field_is_rejected`, `test_contested_needs_at_least_two_definitions`, `test_link_cannot_point_at_itself`, `test_person_needs_at_least_one_sourced_reason`.
 - **What "done" looks like:** a five-row table. Compare with section 16.
 - **Stuck?** Rung 1: *Open `fixtures/toy/concept_valid.json` and compare it with the data the test builds.* Rung 2: each test changes exactly one thing from a valid fixture.
 
@@ -766,7 +768,7 @@ class Pet(BaseModel):
 Answer aloud, then tick in `PROGRESS.md`.
 - [ ] Taxonomy, ontology, knowledge graph: define each and give one everyday example; say which one `schema.py` is.
 - [ ] What is validation, why "at the boundary", and what is the difference between parsing and validating?
-- [ ] For each of the 37 tests, which rule it protects (use the table only to check yourself).
+- [ ] For each of the 38 tests, which rule it protects (use the table only to check yourself).
 - [ ] For each constraint in the spec, which Pydantic feature enforces it.
 - [ ] Why is `ring` optional and `importance` defaulted?
 - [ ] Why does `Link` carry a `Claim`, and why does `Person` need a source?
@@ -895,4 +897,4 @@ Row d (a return date but `returned=False`) is a design decision: the rule as wri
 | `test_unknown_field_is_rejected` | `concept_valid.json` | adds `"colour": "red"` | no unknown fields | `ConfigDict(extra="forbid")` |
 | `test_contested_needs_at_least_two_definitions` | `concept_valid.json` (one definition) | sets `contested` to true | contested needs two definitions | `@model_validator(mode="after")` |
 | `test_link_cannot_point_at_itself` | `link_valid.json` | sets `to_concept` to "brake", the same as `from_concept` | from ≠ to | `@model_validator(mode="after")` |
-| `test_person_needs_at_least_one_source` | `person_valid.json` | `source_urls` becomes `[]` | at least one source | `Field(min_length=1)` on the list |
+| `test_person_needs_at_least_one_sourced_reason` | `person_valid.json` | `why_they_matter` becomes `[]` | at least one claim | `Field(min_length=1)` on the list |

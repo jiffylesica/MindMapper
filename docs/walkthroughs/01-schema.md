@@ -1,6 +1,6 @@
 # Walkthrough 01: `src/MindMap/schema.py` (the ontology schema)
 
-Matches the code as it exists on 2026-12-21 (version 1, frozen). The reasons behind the design are in `docs/lectures/01-ontology-schema.md`. The tests are explained in `docs/walkthroughs/01-schema-tests.md`.
+Matches the code as it exists on 2026-12-27 (version 2: definitions and people keep their quote). The reasons behind the design are in `docs/lectures/01-ontology-schema.md`. The tests are explained in `docs/walkthroughs/01-schema-tests.md`.
 
 Tiny examples were run on Pydantic 2.14.4. Long error messages also end with a help link, which is left out. In the flowcharts, blue is data, purple is work being done, green is a good result and red is an error.
 
@@ -25,7 +25,7 @@ flowchart TD
 | Card | What one card holds |
 |---|---|
 | `Source` | One web page we used |
-| `Definition` | One source's wording of what an idea means |
+| `Definition` | What an idea means according to one source, with the quote |
 | `PlainEnglish` | A simple explanation for newcomers |
 | `Claim` | A statement, its source, and the exact quote |
 | `Concept` | One idea on the map |
@@ -41,7 +41,8 @@ flowchart TD
     concept -->|zero or one| plain["PlainEnglish"]:::work
     link["<b>Link</b>"]:::input -->|exactly one| claim["Claim"]:::work
     link -.->|mentions two by name| concept
-    alone["<b>On their own</b><br/>Source, Person, FieldSummary"]:::input
+    person["<b>Person</b>"]:::input -->|one or more| claim
+    alone["<b>On their own</b><br/>Source, FieldSummary"]:::input
     classDef input fill:#dbeafe,stroke:#2563eb,color:#111827
     classDef work fill:#ede9fe,stroke:#7c3aed,color:#111827
     classDef good fill:#dcfce7,stroke:#16a34a,color:#111827
@@ -230,13 +231,15 @@ class Source(StrictModel):
 ```python
 class Definition(StrictModel):
     text: str = Field(min_length=1)
+    excerpt: str = Field(min_length=1)  # the page's own words that support the text
     source_url: WebAddress
     said_by: str | None = None
     said_on: datetime.date | None = None
     trust_tier: int = Field(ge=MIN_TRUST_TIER, le=MAX_TRUST_TIER)
 ```
 
-- `source_url` has no default, so a definition without a source is refused.
+- `text` is written in plain words, and `excerpt` is copied from the page. Side by side, a reader can see if one supports the other.
+- `excerpt` and `source_url` have no default, so a definition without a quote or a source is refused. `excerpt` was added in version 2.
 - `said_by` and `said_on` can be skipped, because pages often don't say.
 - **Why this way.** It keeps only the source's address, not a whole `Source` card inside. That keeps it small and easy to check alone.
 
@@ -325,11 +328,12 @@ flowchart TD
 ```python
 class Person(StrictModel):
     name: str = Field(min_length=1)
-    why_they_matter: str = Field(min_length=1)
-    source_urls: list[WebAddress] = Field(min_length=1)
+    why_they_matter: list[Claim] = Field(min_length=1)  # each reason carries its source
 ```
 
-`list[WebAddress]` means every item in the list must look like a web address. On a list, `min_length=1` means "at least one item".
+`list[Claim]` means that every item in the list must be a complete `Claim`: a statement, an address and a quote. On a list, `min_length=1` means "at least one item".
+
+- **Why this way.** Version 1 had one text and a separate list of addresses. With three addresses, you couldn't tell which one supported what. Now each reason carries its own proof.
 
 **`Link`: how two ideas are related**
 

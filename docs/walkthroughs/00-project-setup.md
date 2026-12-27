@@ -326,19 +326,15 @@ These are the only sites the app may contact. Adding a line here widens what it 
 A **stub** is a function with a name, inputs and a description, but no working code. Here is one:
 
 ```python
-def excerpt_in_source(excerpt: str, clean_text: str) -> bool:
-    """Return True only if the excerpt really appears in the cleaned page text.
-
-    Decide in section 05 how whitespace and case are normalised.
-    """
+def plain_english(definitions: list) -> str:
+    """Write a newcomer explanation using ONLY sourced definitions; drop anything unsourced."""
     raise NotImplementedError
 ```
 
 | Piece | Meaning |
 |---|---|
-| `excerpt: str` | The first input is text |
-| `clean_text: str` | So is the second |
-| `-> bool` | It gives back `True` or `False` |
+| `definitions: list` | The input is a list |
+| `-> str` | It gives back text |
 | The text in `"""` | What it must do |
 | `raise NotImplementedError` | "Nobody has written this yet" |
 
@@ -346,12 +342,11 @@ All the others follow the same pattern:
 
 | Folder | Stubs |
 |---|---|
-| `tools/` | `extract.py` |
-| `pipeline/` | `verify.py`, `merge.py`, `graph.py`, `rank.py`, `explain.py` |
+| `pipeline/` | `graph.py`, `rank.py`, `explain.py` |
 | `agent/` | `budget.py`, `loop.py` |
 | `src/MindMap/` | `cli.py` |
 
-`schema.py`, `trace.py`, `llm.py`, and `web.py`, `search.py`, `fetch.py` and `read.py` in `tools/` are no longer stubs. They have their own walkthroughs.
+`schema.py`, `trace.py`, `llm.py`, and `web.py`, `search.py`, `fetch.py`, `read.py` and `extract.py` in `tools/`, and `verify.py` and `merge.py` in `pipeline/`, are no longer stubs. They have their own walkthroughs.
 
 The empty `__init__.py` files tell Python that a folder contains code it can import.
 
@@ -381,7 +376,7 @@ Predict first (optional):
 
 Answers:
 
-1. None. On 2026-12-22, all 57 passed. (Before `trace.py` and `llm.py` were written, 19 failed, and that was fine: those tests were waiting for them.) Since 2026-12-27 there are also 34 tests for section 03. They all pass too, so expect 91 passed.
+1. None. On 2026-12-22, all 57 passed. (Before `trace.py` and `llm.py` were written, 19 failed, and that was fine: those tests were waiting for them.) Since 2026-12-27 there are also 34 tests for section 03. They all pass too. So do the 19 tests for section 04, so expect 110 passed.
 2. `NotImplementedError`, because `main` is a stub.
 
 ## 4. Experiment (optional)
@@ -393,7 +388,7 @@ Put each change back afterwards.
 
 Answers:
 
-1. No, all 37 pass, because the project is installed in `.venv`.
+1. No, all 38 pass, because the project is installed in `.venv`.
 2. Nothing. No code reads the limit yet.
 
 ## 5. Explain-back checklist

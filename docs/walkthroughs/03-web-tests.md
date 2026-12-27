@@ -1082,7 +1082,7 @@ Answers: (1) All of them. (2) None. (3) No time. The waits are only written down
 
 **The surprise from section 02 is here too.** Python counts `NotImplementedError` as a kind of `RuntimeError`. So an empty `fetch` satisfies `pytest.raises(RuntimeError)`. Those tests still failed when `fetch` was empty, because each one also checks something else, such as the diary or the list of requests.
 
-If you run the whole suite now, you'll see 91 passed. Of those, 57 belong to sections 01 and 02.
+If you run the whole suite, all tests of sections 01 to 03 pass: 57 for sections 01 and 02, and these 34. The tests of later sections fail until their code is written.
 
 ## 4. Experiment (optional, once your code passes)
 
