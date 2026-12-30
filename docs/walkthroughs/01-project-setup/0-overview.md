@@ -52,12 +52,15 @@ Two of these files are written in **TOML**, a simple format for settings. It has
 | `max_steps = 30` | A setting and its value |
 | `# some words` | A note for people. The computer ignores it |
 
-Square brackets *after* an equals sign are different: `testpaths = ["tests"]
-# pytest looks at every item in this folder. The file with the real keys is none of its business.
-addopts = "--ignore=.env"
-```
+Square brackets *after* an equals sign are different: `testpaths = ["tests"]` is a list.
 
-- **`addopts`** adds something to every test command. Here it says: skip `.env`. pytest looks at everything in the project folder to find tests, and it stopped with an error when Claude ran it, because Claude isn't allowed to touch that file. The tests don't need your keys.toml
+### Group 1: `pyproject.toml`
+
+*Question: what is this project, and what does it need?*
+
+**Name and version**
+
+```toml
 [project]
 name = "mindmap"
 version = "0.0.1"
@@ -138,6 +141,8 @@ packages = ["src/MindMap"]
 # Lets `pytest` import MindMap straight from src/ without installing the package.
 pythonpath = ["src"]
 testpaths = ["tests"]
+# pytest looks at every item in this folder. The file with the real keys is none of its business.
+addopts = "--ignore=.env"
 
 [tool.ruff]
 line-length = 100
@@ -145,15 +150,16 @@ src = ["src", "tests"]
 ```
 
 - `testpaths` tells pytest where the tests are.
+- `addopts` adds something to every test command. Here it says: skip `.env`. pytest looks at everything in the project folder, and it stopped with an error when Claude ran it, because Claude isn't allowed to touch that file. The tests don't need your keys.
 - `pythonpath` tells pytest where to find our code, even if the project isn't installed.
 - `line-length` lets lines run to 100 characters.
-- **Trap: this line isn't doing any work right now.** The project *is* installed in `.venv`, so Python finds `MindMap` anyway. I removed `pythonpath` in a scratch copy and all 37 schema tests still passed. It matters on a machine where the project hasn't been installed.
+- **Trap: this line isn't doing any work right now.** The project *is* installed in `.venv`, so Python finds `MindMap` anyway. I removed `pythonpath` in a scratch copy and all 37 schema tests (the number at that time) still passed. It matters on a machine where the project hasn't been installed.
 
 ### Group 2: `.gitignore`
 
 *Question: what must never be saved in the project's history?*
 
-Git keeps a history of every file you give it. That history is hard to erase, so some things should never go in. (This folder isn't a git repository yet. The file is ready for when it is.)
+Git keeps a history of every file you give it. That history is hard to erase, so some things should never go in.
 
 **Secrets**
 
@@ -208,9 +214,12 @@ runs/*
 CLAUDE.local.md
 
 .DS_Store
+
+# editor settings
+.vscode/
 ```
 
-Your own Claude Code settings, and a file that macOS creates by itself.
+Your own Claude Code settings, a file that macOS creates by itself, and the settings of your editor, VS Code. They're about how *you* work, not about the project.
 
 ### Group 3: `.env.example`
 
