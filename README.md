@@ -39,7 +39,7 @@ claude
 3. Settle the design decisions Claude asks about.
 4. Run the section's tests (see below). Predicting the result first is optional.
 5. Read the walkthroughs that follow the lecture in the reading guide.
-6. Tick the explain-back items in `PROGRESS.md` only when you can answer them aloud.
+6. Tell Claude what you have read, or tick it in `PROGRESS.md`.
 7. Say "next section" to go on (lectures are written just in time).
 
 ### Ending a session
@@ -80,7 +80,8 @@ MindMapper/
 ├── CLAUDE.md                  # teaching contract: loaded by Claude Code every session
 ├── AGENT_GUIDELINES.md        # containment rules, enforced vs advisory
 ├── PLAN.md                    # glass-box principles, section roadmap, cut list
-├── PROGRESS.md                # checklists + session log (durable memory between sessions)
+├── PROGRESS.md                # where we are and what's next (start here)
+├── SESSION_LOG.md             # what happened in each session
 ├── DECISIONS.md               # dated decision log
 ├── .claude/settings.json      # enforced permission + sandbox rules
 ├── .env.example               # placeholder key names; your real .env stays local and gitignored
@@ -118,9 +119,9 @@ Sections 01 to 05 are written. `cli.py`, `graph.py`, `rank.py`, `explain.py` and
 |---|---|---|
 | 00 | Orientation: the whole system | lecture written |
 | 01 | Ontology schema | code written |
-| 02 | LLM client and trace | code written, no real call yet |
-| 03 | Search, fetch, read | code written, no real visit yet |
-| 04 | Extraction | code written, not tried on a real model yet |
+| 02 | LLM client and trace | code written, first real call made |
+| 03 | Search, fetch, read | code written, first page fetched |
+| 04 | Extraction | code written, tried on one page |
 | 05 | Verify and merge | code written |
 | 06 | Graph, ranking, rings | not started |
 | 07 | Viewer | not started |

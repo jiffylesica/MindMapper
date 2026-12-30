@@ -22,12 +22,12 @@ Status: ☐ not started · ◐ in progress · ☑ done
 
 | # | Section | Status |
 |---|---|---|
-| 00 | Orientation: the whole system | ◐ lecture written |
+| 00 | Orientation: the whole system | ☑ lecture read |
 | 01 | Ontology schema (`schema.py`) | ☑ v1 frozen 2026-12-21; v2 2026-12-27 |
-| 02 | Talking to an LLM, keeping receipts (client wrapper, `trace.py`) | ◐ code written, 57/57 tests pass; no real call yet (no API key) |
-| 03 | Getting pages from the web (search, fetch, read) | ◐ code written, 34/34 tests pass; no real visit yet (needs a public repository page) |
-| 04 | Extraction | ◐ code written, 19/19 tests pass; instructions not yet tried on a real model (no API key) |
-| 05 | Verify and merge | ◐ code written, 50/50 tests pass; not yet tried on a real model's answers |
+| 02 | Talking to an LLM, keeping receipts (client wrapper, `trace.py`) | ☑ code written, first real call 2026-12-30 |
+| 03 | Getting pages from the web (search, fetch, read) | ◐ code written; first page fetched 2026-12-30; `search` not yet used for real |
+| 04 | Extraction | ◐ code written; tried on one page; choosing the model |
+| 05 | Verify and merge | ◐ code written; `verify` tried on one page, `merge` not yet on real pages |
 | 06 | Graph, ranking, rings | ☐ |
 | 07 | The viewer (`MindMap.html`) | ☐ |
 | 08 | The agent loop (**first end-to-end run: the milestone that matters most**) | ☐ |

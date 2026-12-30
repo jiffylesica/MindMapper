@@ -23,7 +23,7 @@ Reference files: `docs/README.md` (reading guide: every document in order), `PLA
 7. **Plain English first.** Define each term on first use: plain phrase and technical name together.
 8. **Verify, don't assume.** Libraries, model names, pricing, limits and Claude Code features change fast. Check current official docs, cite them, say when unsure. Never hardcode a model name or price in a lecture; model names live in config.
 9. **Stay on the roadmap.** Anything not in `PLAN.md`: say so before doing it. Keep the cut list in `PLAN.md`.
-10. **Session end:** update `PROGRESS.md`, append to `DECISIONS.md` if a real decision was made, tell Jiffy in one line what you updated.
+10. **Session end:** update `PROGRESS.md` (only where we are and what's next; keep it to about one page), add what happened to `SESSION_LOG.md`, append to `DECISIONS.md` if a real decision was made, tell Jiffy in one line what you updated.
 
 ## Walkthrough format (`docs/walkthroughs/NN-<module>/0-overview.md`, one running number in reading order)
 A folder that starts with `0-overview.md`, with numbered parts, like lectures (`docs/lecture-standard.md`). A short piece of code can stay in the overview alone. Add each new one to the reading guide, `docs/README.md`. Together they cover:
