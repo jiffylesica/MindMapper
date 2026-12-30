@@ -1,6 +1,6 @@
 # Walkthrough 19: choosing a model
 
-*Before this: [Walkthrough 18, the first real page](../18-first-page/0-overview.md) · [Reading guide](../../README.md)*
+*Before this: [Walkthrough 18, the first real page](../18-first-page/0-overview.md) · After this: [Lecture 06, From a list to a map](../../lectures/06-graph-and-rings/0-overview.md) · [Reading guide](../../README.md)*
 
 This explains how we choose which model does which job, and how to compare models on the same page. It was added after the first real page, because 21 cents for one page is too much.
 
@@ -44,6 +44,18 @@ Each model keeps its own result in `runs/one-page/by_model/`, so nothing is over
 Some models have two prices. Haiku 5.5 costs five times as much for questions of more than 100,000 tokens. Our cost formula knows only one price for each model. So a very long page would cost more than we think, and the spending limit would be wrong.
 
 That's what `max_input_tokens` is for. If a page is longer, we don't send it to that model. It's a simple rule, and it keeps the sums right. Smart grid, which is very long, needs about 33,000.
+
+## What we chose
+
+On 2026-12-30, Opus, Sonnet and Haiku read the Smart grid page, and we compared the results without their names. No model invented a quote.
+
+| Model | Concepts | Cost | What stood out |
+|---|---|---|---|
+| Opus 5.6 | 7 | 21 cents with the footnotes, about 15 without | Precise, but it found the least |
+| **Sonnet 5.6** | 11 | 8 cents | The clearest explanations, and nearly everything that Opus found |
+| Haiku 5.5 | 15 | 0.4 cents | Too broad, and several entries that explain nothing |
+
+You chose Sonnet. Haiku costs a twentieth of it, so if maps get too expensive for a public web page, clearer instructions for Haiku are the first thing to try.
 
 ## What we don't know yet
 

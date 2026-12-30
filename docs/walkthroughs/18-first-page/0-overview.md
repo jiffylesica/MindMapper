@@ -90,7 +90,7 @@ The last line of a long error is the one that matters.
 |---|---|
 | [1. The settings](1-the-settings.md) | `config/MindMap.toml`, and how `config.py` reads and checks it |
 | [2. The command](2-the-command.md) | `one_page.py`, and how it keeps you from spending by accident |
-| [3. The tests](3-the-tests.md) | What the 18 tests promise |
+| [3. The tests](3-the-tests.md) | What the 19 tests promise |
 
 To try other models, see [choosing a model](../19-model-choice/0-overview.md).
 

@@ -34,6 +34,21 @@ max_pages = 40
 max_usd = 1.0
 max_seconds = 600
 
+# How the map is laid out (section 06). Scores run from 0 to 1.
+[map]
+# How much pages count for the score. Links count for the rest.
+pages_weight = 0.7
+# The lowest score for the core, for the inner ring, and for being on the map at all.
+core_from = 0.6
+inner_from = 0.3
+shown_from = 0.1
+# The most that a ring can hold. What doesn't fit moves one ring outward.
+max_core = 7
+max_inner = 18
+max_outer = 20
+# People are always in the outer ring, and are counted separately.
+max_people = 10
+
 [politeness]
 # Tells websites who we are and where to find us. No personal details.
 user_agent = "MindMapper/0.0.1 (https://github.com/jiffylesica/MindMapper)"

@@ -26,9 +26,9 @@ Status: ☐ not started · ◐ in progress · ☑ done
 | 01 | Ontology schema (`schema.py`) | ☑ v1 frozen 2026-12-21; v2 2026-12-27 |
 | 02 | Talking to an LLM, keeping receipts (client wrapper, `trace.py`) | ☑ code written, first real call 2026-12-30 |
 | 03 | Getting pages from the web (search, fetch, read) | ◐ code written; first page fetched 2026-12-30; `search` not yet used for real |
-| 04 | Extraction | ◐ code written; tried on one page; choosing the model |
+| 04 | Extraction | ◐ code written; tried on one page with three models; Sonnet 5.6 chosen |
 | 05 | Verify and merge | ◐ code written; `verify` tried on one page, `merge` not yet on real pages |
-| 06 | Graph, ranking, rings | ☐ |
+| 06 | Graph, ranking, rings | ◐ code written, 25/25 tests pass; needs several real pages |
 | 07 | The viewer (`MindMap.html`) | ☐ |
 | 08 | The agent loop (**first end-to-end run: the milestone that matters most**) | ☐ |
 | 09 | Answer key and scorecard | ☐ |
@@ -87,6 +87,10 @@ Fine-tuning · LangGraph port · embeddings-based merging beyond §05 · deploym
   - *Share the work:* saved results can be used again when several people ask about the same topic. Decide how old a result may be.
   - *Limits:* maps per person and spending per day. A public page without them can be used to spend our credit.
   - *Open models in the cloud:* possible, per token or on a rented machine. A rented machine is billed by the hour, also when idle, so it only pays off with steady use.
+- **A richer idea of importance** (raised by Jiffy, 2026-12-30). v0 counts pages and links. How do you measure something qualitative? To explore:
+  - *Other signs:* how much a source is trusted, whether other ideas depend on this one, how central a page treats it, what a model or a person thinks.
+  - *Other ways to count links:* PageRank and similar measures.
+  - *Judge it:* compare with the rings in the §09 answer key. Without that, we'd only be guessing which formula is better.
 
 ## Lecture format
 See `docs/lecture-standard.md`: a short main file plus a folder of parts, each part answering one question.

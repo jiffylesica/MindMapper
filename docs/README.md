@@ -70,6 +70,15 @@ If you're short on time, read the lecture and the code walkthroughs, and leave t
 | [Walkthrough 18](walkthroughs/18-first-page/0-overview.md) | The first real page: `config.py` and `one_page.py` |
 | [Walkthrough 19](walkthroughs/19-model-choice/0-overview.md) | Choosing a model, and what it costs |
 
+## Section 06: From a list to a map
+
+| Read | What it explains |
+|---|---|
+| [Lecture 06](lectures/06-graph-and-rings/0-overview.md) | How to work out what's important, and where it goes on the map |
+| [Walkthrough 20](walkthroughs/20-graph/0-overview.md) | `graph.py`, dots and lines |
+| [Walkthrough 21](walkthroughs/21-rank/0-overview.md) | `rank.py`, scores and rings |
+| [Walkthrough 22](walkthroughs/22-graph-and-rank-tests/0-overview.md) | The tests for both |
+
 ## About Claude Code itself
 
 These lessons are separate from the sections above. If Claude Code is new to you, start with CC00. The others can be read at any time, in this order.

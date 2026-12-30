@@ -297,6 +297,27 @@ max_seconds = 600
 - 30, 40 and 600 are starting guesses, not recommendations.
 - **Trap: a number in a file stops nothing by itself.** Code has to read it and obey it. `max_usd` is obeyed since 2026-12-30. The other three wait for section 08.
 
+**The layout of the map**
+
+```toml
+# How the map is laid out (section 06). Scores run from 0 to 1.
+[map]
+# How much pages count for the score. Links count for the rest.
+pages_weight = 0.7
+# The lowest score for the core, for the inner ring, and for being on the map at all.
+core_from = 0.6
+inner_from = 0.3
+shown_from = 0.1
+# The most that a ring can hold. What doesn't fit moves one ring outward.
+max_core = 7
+max_inner = 18
+max_outer = 20
+# People are always in the outer ring, and are counted separately.
+max_people = 10
+```
+
+These decide which ideas go in the middle, and how many fit in each ring. They're explained in [lecture 06](../../lectures/06-graph-and-rings/3-from-scores-to-rings.md).
+
 **Good manners**
 
 ```toml
@@ -377,16 +398,16 @@ All the others follow the same pattern:
 
 | Folder | Stubs |
 |---|---|
-| `pipeline/` | `graph.py`, `rank.py`, `explain.py` |
+| `pipeline/` | `explain.py` |
 | `agent/` | `budget.py`, `loop.py` |
 | `src/MindMap/` | `cli.py` |
 
-`schema.py`, `trace.py`, `llm.py`, and `web.py`, `search.py`, `fetch.py`, `read.py` and `extract.py` in `tools/`, and `verify.py` and `merge.py` in `pipeline/`, are no longer stubs. They have their own walkthroughs.
+`schema.py`, `trace.py`, `llm.py`, and `web.py`, `search.py`, `fetch.py`, `read.py` and `extract.py` in `tools/`, and `verify.py`, `merge.py`, `graph.py` and `rank.py` in `pipeline/`, are no longer stubs. They have their own walkthroughs.
 
 The empty `__init__.py` files tell Python that a folder contains code it can import.
 
 - **Why this way.** The rejected alternative is empty files. A stub fails *loudly* and names the missing piece. An empty file would only say that the function can't be found.
-- **Trap.** `graph.py` and `rank.py` import `networkx` at the top. If it isn't installed, they fail as soon as you import them, before you call anything.
+- **Trap.** `graph.py` imports `networkx` at the top. If it isn't installed, it fails as soon as you import it, before you call anything.
 
 ### What this setup does *not* do
 

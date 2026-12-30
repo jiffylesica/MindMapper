@@ -26,6 +26,7 @@ def test_the_real_user_agent_names_us_without_an_email_address():
         ("max_usd = 1.0", ""),
         ("seconds_before_search = 5.0", "seconds_before_search = 1.0"),
         ("input_usd_per_mtok = 4.0", "input_usd_per_mtok = 0.0"),
+        ("inner_from = 0.3", "inner_from = 0.7"),
         ('extract = "claude-sonnet-5-6"', 'extract = "claude-sonet"'),
     ],
     ids=[
@@ -34,6 +35,7 @@ def test_the_real_user_agent_names_us_without_an_email_address():
         "missing",
         "impolite",
         "free model",
+        "rings in the wrong order",
         "unknown model",
     ],
 )

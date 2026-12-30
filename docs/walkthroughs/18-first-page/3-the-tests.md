@@ -6,9 +6,9 @@
 .venv/bin/python -m pytest tests/test_config.py tests/test_one_page.py -q
 ```
 
-There are 18, and they pass. None of them uses the network or costs anything.
+There are 19, and they pass. None of them uses the network or costs anything.
 
-## The settings (8 tests)
+## The settings (9 tests)
 
 ```python
 """Tests for the settings: the real file is valid, and a bad one is refused."""
@@ -45,6 +45,7 @@ A small guard for a decision of yours: we say who we are, with a link, and witho
         ("max_usd = 1.0", ""),
         ("seconds_before_search = 5.0", "seconds_before_search = 1.0"),
         ("input_usd_per_mtok = 4.0", "input_usd_per_mtok = 0.0"),
+        ("inner_from = 0.3", "inner_from = 0.7"),
         ('extract = "claude-sonnet-5-6"', 'extract = "claude-sonet"'),
     ],
     ids=[
@@ -53,6 +54,7 @@ A small guard for a decision of yours: we say who we are, with a link, and witho
         "missing",
         "impolite",
         "free model",
+        "rings in the wrong order",
         "unknown model",
     ],
 )

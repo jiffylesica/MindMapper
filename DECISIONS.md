@@ -212,3 +212,18 @@ Template: Date / Decision / Options considered / Why / What would make me revisi
 - **Why:** Jiffy found repeated numbers confusing and couldn't tell what to read first.
 - **Old and new names:** 00-project-setup is 01, 00-agent-guardrails 02, 01-schema 03, 01-schema-tests 04, 02-trace 05, 02-llm 06, 02-llm-tests 07, 03-web 08, 03-fetch 09, 03-read 10, 03-search 11, 03-web-tests 12, 04-extract 13, 04-extract-tests 14, 05-verify 15, 05-merge 16, 05-verify-merge-tests 17, 05-first-page 18, 05-model-choice 19.
 - **Revisit if:** A new walkthrough has to go between two old ones.
+
+## 2026-12-30: Sonnet 5.6 reads the pages
+- **Decision:** Claude Sonnet 5.6 does the extraction. It stays the default in `config/MindMap.toml`.
+- **Options:** Opus 5.6 and Haiku 5.5. All three read the same page (Smart grid) and were compared without their names. No quote was invented by any of them.
+  - Opus: 7 concepts, 0.21 dollars with the footnotes, about 0.15 without.
+  - Sonnet: 11 concepts, 0.08 dollars. The clearest explanations; found nearly everything that Opus found, and more.
+  - Haiku: 15 concepts, 0.004 dollars. Too broad, several entries that explain nothing, and it missed the AI-based protection system.
+- **Why:** The best result of the three, at about half the price of Opus. Jiffy's decision, on Claude's recommendation.
+- **Revisit if:** Maps get too expensive for a public web page (about 3.20 dollars for 40 very long pages). Then improve the instructions for Haiku and compare again, or compare models of other companies.
+
+## 2026-12-30: How importance and the rings are worked out
+- **Decision:** Importance is 70% pages and 30% links, each compared with the idea that has the most. The score decides the ring. Ideas below a lowest score are left out, and each ring has a largest size. If a ring is full, the ideas with the lowest scores move one ring outward; from the outer ring, they're left out. People are always in the outer ring, with their own largest number. All these numbers are in `config/MindMap.toml`.
+- **Options:** Half and half, or pages only; fixed numbers or shares for each ring; show everything.
+- **Why:** Jiffy's decisions. Agreement between sources is the stronger sign, and links are few. The limits (0.6, 0.3 and 0.1) and sizes (7, 18, 20 and 10 people) are Claude's first guesses.
+- **Revisit if:** Real maps with several pages look wrong. Jiffy also wants to explore later how to measure something as qualitative as importance (see "Future initiatives" in `PLAN.md`).

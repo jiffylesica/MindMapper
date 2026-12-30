@@ -91,7 +91,7 @@ MindMapper/
 ├── docs/
 │   ├── README.md                 # the reading guide: what to read, in which order
 │   ├── lecture-standard.md       # the quality bar every lecture must meet
-│   ├── lectures/                 # one lecture per section (00 to 05 written so far)
+│   ├── lectures/                 # one lecture per section (00 to 06 written so far)
 │   │   └── cc/                   # Claude Code lessons (CC00 getting started, CC01, CC02 so far)
 │   └── walkthroughs/             # step-by-step explanations of every file Claude wrote
 ├── src/MindMap/
@@ -108,7 +108,7 @@ MindMapper/
 ├── eval/                      # answer key (§09); keep its sources away from the tool
 └── runs/                      # one folder per run (gitignored)
 ```
-Sections 01 to 05 are written. `cli.py`, `graph.py`, `rank.py`, `explain.py` and the files in `agent/` are still **stubs**: signatures and docstrings, body `raise NotImplementedError`.
+Sections 01 to 06 are written. `cli.py`, `explain.py` and the files in `agent/` are still **stubs**: signatures and docstrings, body `raise NotImplementedError`.
 
 ## What gets saved where
 - **Between sessions:** `PROGRESS.md` (where you are), `DECISIONS.md` (why), lectures, walkthroughs. Chat history is not memory.
@@ -123,7 +123,7 @@ Sections 01 to 05 are written. `cli.py`, `graph.py`, `rank.py`, `explain.py` and
 | 03 | Search, fetch, read | code written, first page fetched |
 | 04 | Extraction | code written, tried on one page |
 | 05 | Verify and merge | code written |
-| 06 | Graph, ranking, rings | not started |
+| 06 | Graph, ranking, rings | code written, waiting for several real pages |
 | 07 | Viewer | not started |
 | 08 | Agent loop (first end-to-end run) | not started |
 | 09 | Answer key and scorecard | not started |

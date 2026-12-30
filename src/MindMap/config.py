@@ -32,6 +32,23 @@ class BudgetSettings(StrictModel):
     max_seconds: float = Field(ge=0)
 
 
+class MapSettings(StrictModel):
+    pages_weight: float = Field(ge=0, le=1)
+    core_from: float = Field(ge=0, le=1)
+    inner_from: float = Field(ge=0, le=1)
+    shown_from: float = Field(ge=0, le=1)
+    max_core: int = Field(ge=1)
+    max_inner: int = Field(ge=0)
+    max_outer: int = Field(ge=0)
+    max_people: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def check_order_of_limits(self) -> "MapSettings":
+        if not self.core_from > self.inner_from > self.shown_from:
+            raise ValueError("core_from must be above inner_from, and inner_from above shown_from")
+        return self
+
+
 class PolitenessSettings(StrictModel):
     user_agent: str = Field(min_length=1)
     # Wikipedia's rules: https://wikitech.wikimedia.org/wiki/Robot_policy (lecture 03, section 6).
@@ -48,6 +65,7 @@ class Settings(StrictModel):
     tasks: TaskSettings
     models: dict[str, ModelSettings]
     budget: BudgetSettings
+    map: MapSettings
     politeness: PolitenessSettings
     trust_tiers: dict[str, str]  # what each number means, for people to read
     sites: dict[str, SiteSettings]
