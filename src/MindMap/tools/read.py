@@ -12,6 +12,9 @@ from MindMap.schema import Source, SourceType
 from MindMap.tools.fetch import FetchedPage
 from MindMap.trace import write_trace_event
 
+# Wikipedia's list of footnotes. It explains nothing, and it can be a third of a long page.
+REFERENCE_LISTS = "//ol[contains(@class, 'references')]"
+
 
 class CleanPage(BaseModel):
     """The readable text of one page, together with its source."""
@@ -47,7 +50,9 @@ def read(
 
     # 1. Open the saved page and keep only the main text.
     raw = (run_dir / page.raw_file).read_bytes()
-    text = trafilatura.extract(raw, url=page.url, include_comments=False)
+    text = trafilatura.extract(
+        raw, url=page.url, include_comments=False, prune_xpath=REFERENCE_LISTS
+    )
     if not text:
         trace("found no readable text", {})
         raise RuntimeError(f"No readable text in {page.raw_file} from {page.url}")

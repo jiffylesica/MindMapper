@@ -228,6 +228,19 @@ def test_read_keeps_the_article_and_drops_the_rest(tmp_path):
     assert "<p>" not in clean.text
 
 
+def test_reference_list_is_left_out_but_footnote_marks_stay(tmp_path):
+    with_references = BREAD_HTML.replace("dough rise.", "dough rise.<sup>[1]</sup>").replace(
+        "</article>",
+        '<ol class="mw-references references"><li>Brook, Ana. The Bread Book.</li></ol>'
+        "<p>See also: rolls and buns, which are made in the same way.</p></article>",
+    )
+    web = PretendWeb({"/bread": httpx.Response(200, html=with_references)})
+    text = read_page(get_page(web, tmp_path), tmp_path).text
+    assert "The Bread Book" not in text
+    assert "dough rise.[1]" in text
+    assert "rolls and buns" in text
+
+
 def test_clean_text_carries_its_source(tmp_path):
     clean = read_page(get_page(PretendWeb(), tmp_path), tmp_path)
     assert clean.source.title == "Simple bread"

@@ -72,7 +72,7 @@ The [reference page](05-verify-and-merge/reference.md) is only for looking thing
 
 ## Practical things
 
-- **What exists already:** `verify.py` and `merge.py` in `src/MindMap/pipeline/`, with 50 tests that pass. Walkthroughs: [verify](../walkthroughs/05-verify.md), [merge](../walkthroughs/05-merge.md) and [the tests](../walkthroughs/05-verify-merge-tests.md).
+- **What exists already:** `verify.py` and `merge.py` in `src/MindMap/pipeline/`, with 56 tests that pass. Walkthroughs: [verify](../walkthroughs/05-verify.md), [merge](../walkthroughs/05-merge.md) and [the tests](../walkthroughs/05-verify-merge-tests.md).
 - **Cost:** nothing, now and later. This section never asks a model.
 - **What you decided:** the map keeps the quote for every definition and person; names are joined only by spelling and by other names that a page states; and we don't guess yet whether a concept is contested.
 - **The examples:** all code was run, and the output is real. Each piece of code can be run by itself.

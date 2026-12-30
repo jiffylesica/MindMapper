@@ -1,19 +1,27 @@
-# Central config. Nothing here is a verified price or limit: check current docs before relying on any value.
+# Central config, read by src/MindMap/config.py. Prices and rules change: check the current docs.
 
 [model]
-# Set in section 02 after checking the current Anthropic model docs. Never hardcode a name elsewhere.
-name = ""
+# The only place where a model is named. Its prices are in dollars per million tokens, from
+# https://platform.claude.com/docs/en/about-claude/pricing . Change them together with the name.
+name = "claude-opus-5-6"
+input_usd_per_mtok = 4.0
+output_usd_per_mtok = 20.0
+prices_checked = 2026-12-30
+# The longest answer we pay for. The model's thinking counts too.
+max_tokens = 16000
 
 [budget]
-# Hard limits per run. All spending is OFF until you set max_usd above 0 and say "run".
+# Hard limits per run. Set max_usd to 0.0 to turn all spending off.
 max_steps = 30
 max_pages = 40
-max_usd = 0.0
+max_usd = 1.0
 max_seconds = 600
 
 [politeness]
+# Tells websites who we are and where to find us. No personal details.
+user_agent = "MindMapper/0.0.1 (https://github.com/jiffylesica/MindMapper)"
 seconds_between_requests = 2.0
-respect_robots_txt = true
+seconds_before_search = 5.0
 
 # Trust tiers: 1 = most trusted. Suggested starting order from the brief.
 [trust_tiers]
@@ -25,9 +33,11 @@ respect_robots_txt = true
 6 = "scholarly databases (e.g. OpenAlex): people and landmark works"
 7 = "topic datasets (Kaggle, Hugging Face)"
 
-# The ONLY sites the app may contact. Add entries deliberately (section 03).
-[sources]
-allowed_domains = [
-    "en.wikipedia.org",
-    "www.wikidata.org",
-]
+# The ONLY sites the app may contact, and how far we trust each. Add entries deliberately.
+[sites."en.wikipedia.org"]
+trust_tier = 2
+source_type = "reference"
+
+[sites."www.wikidata.org"]
+trust_tier = 2
+source_type = "reference"

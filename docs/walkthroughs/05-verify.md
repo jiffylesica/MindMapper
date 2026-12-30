@@ -37,8 +37,8 @@ Part 1 has the most difficult line of this section, a search pattern. Take your 
 .venv/bin/python -m pytest tests/test_verify.py -q
 ```
 
-All 27 tests pass. I also broke the code on purpose in 19 ways, to see if the tests would notice. Two got through at first: one version missed quotes at the very end of a page, and one kept the model's words for links. I made the tests stricter, and now they catch both.
+All 33 tests pass. I also broke the code on purpose in 19 ways, to see if the tests would notice. Two got through at first: one version missed quotes at the very end of a page, and one kept the model's words for links. I made the tests stricter, and now they catch both.
 
-**What we still don't know:** how carefully a real model copies its quotes. All the cards in the tests were written by me.
+**What the first real page showed** (2026-12-30): the model copied all 8 quotes letter for letter. But we threw out two good other names, because the page had them in the plural. That's repaired. One page isn't proof, so keep an eye on the `rejected` list.
 
 **Next:** [Part 1, Finding a quote](05-verify/1-finding-a-quote.md)

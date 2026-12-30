@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from MindMap.pipeline.verify import find_on_page, verify
+from MindMap.pipeline.verify import find_on_page, other_name_is_on_page, verify
 from MindMap.schema import Source, SourceType
 from MindMap.tools.extract import Extraction, PageFindings
 
@@ -111,6 +111,16 @@ def test_the_pages_own_words_come_back():
     assert found in TEXT
 
 
+@pytest.mark.parametrize("name", ["baker", "dish", "pastry"])
+def test_other_name_may_be_in_the_plural_on_the_page(name):
+    assert other_name_is_on_page(name, "Bakers fill their dishes with pastries.")
+
+
+@pytest.mark.parametrize("name", ["bake", "pastr"])
+def test_part_of_a_word_is_not_an_other_name(name):
+    assert not other_name_is_on_page(name, "Bakers fill their dishes with pastries.")
+
+
 # Group 2: what stays and what goes
 
 
@@ -159,11 +169,16 @@ def test_person_whose_name_is_not_on_the_page_goes(tmp_path):
     assert [(item.kind, item.text) for item in result.rejected] == [("person", "Anna Brook")]
 
 
+def test_a_persons_name_may_not_be_in_the_plural(tmp_path):
+    result = check(tmp_path, people=[PERSON | {"name": "Baker"}])  # the page says "Bakers"
+    assert result.findings.people == []
+
+
 def test_invented_details_go_but_the_concept_stays(tmp_path):
-    details = {"other_names": ["starter", "levain"], "said_by": "Louis Pasteur"}
+    details = {"other_names": ["starter", "baker", "levain"], "said_by": "Louis Pasteur"}
     result = check(tmp_path, [CONCEPT | details])
     [concept] = result.findings.concepts
-    assert concept.other_names == ["starter"]
+    assert concept.other_names == ["starter", "baker"]  # the page says "Bakers"
     assert concept.said_by is None
     assert [(item.kind, item.text) for item in result.rejected] == [
         ("other_name", "levain"),

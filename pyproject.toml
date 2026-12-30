@@ -33,6 +33,8 @@ packages = ["src/MindMap"]
 # Lets `pytest` import MindMap straight from src/ without installing the package.
 pythonpath = ["src"]
 testpaths = ["tests"]
+# pytest looks at every item in this folder. The file with the real keys is none of its business.
+addopts = "--ignore=.env"
 
 [tool.ruff]
 line-length = 100

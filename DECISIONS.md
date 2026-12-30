@@ -169,3 +169,21 @@ Template: Date / Decision / Options considered / Why / What would make me revisi
 - **Options:** Letter for letter (loses honest quotes, and accepts "made with" inside "made without"); a similarity score (can't be explained as a reason).
 - **Why:** A lost card is a smaller problem than a false one, and every rejection is in the diary. Claude's choice, within principle 7.
 - **Revisit if:** The first real pages lose good cards to one small habit of the model.
+
+## 2026-12-30: Model, budget and page for the first real try
+- **Decision:** Claude Opus 5.6, at most 1 dollar in total, on Wikipedia's "Smart grid" page with the topic "AI in energy". The model and its prices are in `config/MindMap.toml`.
+- **Options:** Sonnet 5.6 (half the price) or Haiku 5.5 (about a fortieth); 0.50 or 5 dollars; other pages.
+- **Why:** Anthropic suggests starting with Opus, and its result is a baseline for judging cheaper models. For one page, the difference is cents.
+- **Revisit if:** A cheaper model does as well on the same page. That matters for full runs of 40 pages.
+
+## 2026-12-30: The budget also looks ahead
+- **Decision:** `one_page.py` refuses a new question if the most it could cost doesn't fit in what's left of `max_usd`. Costs of earlier tries are read from the diary. Saved answers are always allowed.
+- **Options:** Only look back, as `call_llm` does.
+- **Why:** Looking back only, a run at 0.99 dollars could still start a question of 0.40. To be moved into `Budget` in section 08.
+- **Revisit if:** The worst-case estimate stops too many useful questions.
+
+## 2026-12-30: Two repairs after the first real page
+- **Decision:** An other name also counts if the page has its regular plural (-s, -es, -ies). Quotes, people and speakers stay strict. `read` leaves out Wikipedia's list of footnotes; the marks such as `[1]` stay.
+- **Options:** Ask the model for names exactly as written; remove footnotes by how their lines begin (missed 15 of 168).
+- **Why:** The check threw out "ANN" and "neural network", which `merge` needs. The footnotes were 30% of the text, cost money and explain nothing.
+- **Revisit if:** Good names are still lost to irregular plurals, or another site's footnotes get in.

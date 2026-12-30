@@ -333,7 +333,7 @@ The *whole* question gets a fingerprint, as in `call_llm`. **Trap:** use only th
 
 ## 3. Run it yourself
 
-All 34 tests of this section should pass now:
+All 35 tests of this section should pass now:
 
 ```bash
 .venv/bin/python -m pytest tests/test_web.py -q

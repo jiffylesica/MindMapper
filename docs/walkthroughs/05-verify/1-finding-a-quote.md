@@ -189,6 +189,25 @@ When everything matches, we look up where the first piece starts and where the l
 
 **A trap to know about:** if the sentence is on the page twice, you get the first place. For our purpose, that's fine.
 
+## Other names may be in the plural
+
+```python
+def other_name_is_on_page(name: str, page_text: str) -> bool:
+    """Say whether the page uses `name` or its regular plural, such as "ANNs" for "ANN"."""
+    forms = [name, name + "s", name + "es"]
+    if name.endswith("y"):
+        forms.append(name[:-1] + "ies")
+    return any(find_on_page(form, page_text) is not None for form in forms)
+```
+
+This was added after the first real page. The model had read "Artificial Neural Networks (ANNs)", and gave "ANN" and "neural network" as other names. That's sensible, because we ask for names in the singular. But the page only has the plurals, so both were thrown out.
+
+`forms` is a list with the name itself, and the name with the usual English endings: starter**s**, dish**es**, pastr**ies**. `any(...)` is true as soon as one of them is on the page.
+
+- **Only for other names.** A quote must still be exact. And if the page says "Bakers", that doesn't mean there's a person called Baker.
+- **What it misses:** irregular plurals, such as "leaves" for "leaf". Then the name is lost, but the concept stays.
+- **The alternative I rejected** is to look for the letters only. Then "bake" would be found inside "Bakers".
+
 ## Try it yourself
 
 Before you run this, try to say which of the four will be found:

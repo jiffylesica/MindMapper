@@ -76,6 +76,14 @@ def find_on_page(wanted: str, page_text: str) -> str | None:
     return None
 
 
+def other_name_is_on_page(name: str, page_text: str) -> bool:
+    """Say whether the page uses `name` or its regular plural, such as "ANNs" for "ANN"."""
+    forms = [name, name + "s", name + "es"]
+    if name.endswith("y"):
+        forms.append(name[:-1] + "ies")
+    return any(find_on_page(form, page_text) is not None for form in forms)
+
+
 def verify(extraction: Extraction, run_dir: Path, *, reason: str) -> VerifiedPage:
     """Check one page's findings against its saved text; save and trace the result.
 
@@ -107,10 +115,10 @@ def verify(extraction: Extraction, run_dir: Path, *, reason: str) -> VerifiedPag
             continue
         other_names = []
         for other_name in concept.other_names:
-            if find_on_page(other_name, page_text) is None:
-                reject("other_name", concept.name, other_name, "this name is not on the page")
-            else:
+            if other_name_is_on_page(other_name, page_text):
                 other_names.append(other_name)
+            else:
+                reject("other_name", concept.name, other_name, "this name is not on the page")
         said_by = concept.said_by
         if said_by is not None and find_on_page(said_by, page_text) is None:
             reject("said_by", concept.name, said_by, "this name is not on the page")

@@ -32,7 +32,7 @@ The excerpt is real. It passed. But our baking page never mentions the word "lev
 
 **Who said it.** This is the most serious one. If it got through, your map would claim that a real person, by name, said something that they may never have said. The model may well "know" that Pasteur studied fermentation, but this page doesn't say that he defined a starter. So we look for the name on the page. If it isn't there, the box is emptied.
 
-**Other names.** This looks harmless, but in part 3 it becomes powerful: an other name can join two concepts into one. If the model invents an other name, two ideas that have nothing to do with each other could be melted together. So each other name must be on the page as well.
+**Other names.** This looks harmless, but in part 3 it becomes powerful: an other name can join two concepts into one. If the model invents an other name, two ideas that have nothing to do with each other could be melted together. So each other name must be on the page as well. (A regular plural is enough: "starters" on the page counts for "starter".)
 
 **The person's name,** on a card about a person. If the page says "Ana Brook" and the card says "Anna Brook", we'd be showing somebody who doesn't exist.
 

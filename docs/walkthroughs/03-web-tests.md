@@ -43,9 +43,9 @@ flowchart TD
 
 Addresses ending in `.example` are reserved for examples, so they can never be someone's real website.
 
-### The 34 checks at a glance
+### The 35 checks at a glance
 
-There are 26 promises. Some are tried several times with different values, which makes 34 tests. The stages are the build order in lecture 03, section 7.
+There are 27 promises. Some are tried several times with different values, which makes 35 tests. The stages are the build order in lecture 03, section 7.
 
 | Group | What it checks | Tests | Passes from stage |
 |---|---|---|---|
@@ -57,7 +57,7 @@ There are 26 promises. Some are tried several times with different values, which
 | 6 | Searching | 7 | F |
 | 7 | Being interrupted | 1 | B |
 
-All four files are written, and all 34 tests pass.
+All four files are written, and all 35 tests pass.
 
 ## 2. Block by block
 
@@ -834,6 +834,28 @@ def test_page_with_no_text_is_an_error(tmp_path):
 
 **If your code gets it wrong.** `trafilatura` returns `None`. Without a check, the trouble comes a little later: `TypeError: data must be str, not NoneType`. That's an error too, but it doesn't tell you what really happened.
 
+#### Promise 27: leave out the list of footnotes
+
+**The story.** Below the recipe is a long list of the books it was taken from. You're copying the recipe, not the library.
+
+```python
+def test_reference_list_is_left_out_but_footnote_marks_stay(tmp_path):
+    with_references = BREAD_HTML.replace("dough rise.", "dough rise.<sup>[1]</sup>").replace(
+        "</article>",
+        '<ol class="mw-references references"><li>Brook, Ana. The Bread Book.</li></ol>'
+        "<p>See also: rolls and buns, which are made in the same way.</p></article>",
+    )
+    web = PretendWeb({"/bread": httpx.Response(200, html=with_references)})
+    text = read_page(get_page(web, tmp_path), tmp_path).text
+    assert "The Bread Book" not in text
+    assert "dough rise.[1]" in text
+    assert "rolls and buns" in text
+```
+
+**Slowly.** The page gets a footnote mark in the text, a list of footnotes marked the way Wikipedia does it, and one more sentence *after* that list. The list must be gone. The mark must stay, and so must the sentence: cutting away too much would be worse than keeping the list. It's number 27 because it came later, after the first real page.
+
+**If your code gets it wrong.** `assert 'The Bread Book' not in ...` fails, and you see the text with the list still in it.
+
 ### Group 6: searching
 
 **What this group is about.** Asking the well-informed neighbour. Do we ask clearly? Do we understand the answer? And do we notice the difference between "nobody has that" and "I couldn't ask"?
@@ -1015,7 +1037,7 @@ def test_interrupted_save_leaves_no_label(tmp_path, monkeypatch):
 
 **What it does *not* show.** We break only the saving of the photo. A real power cut can come at any moment, but this is the one that would leave a false label.
 
-### All 26 promises on one page
+### All 27 promises on one page
 
 | | Promise | The one line to look at |
 |---|---|---|
@@ -1045,8 +1067,9 @@ def test_interrupted_save_leaves_no_label(tmp_path, monkeypatch):
 | 24 | Nothing found is an answer | `== []` |
 | 25 | A failure isn't "nothing found" | `len(web.requests) == 2` |
 | 26 | No label without a photo | `rglob("*.json")` |
+| 27 | Footnotes out, their marks stay | `"The Bread Book" not in text` |
 
-Promises 9 and 12 run three times each, 13 runs four times and 25 runs twice. That makes 34 tests.
+Promises 9 and 12 run three times each, 13 runs four times and 25 runs twice. That makes 35 tests.
 
 ### What these tests do *not* check
 
@@ -1074,7 +1097,7 @@ To run just one:
 ```
 
 Predict first (optional):
-1. How many of the 34 pass today?
+1. How many of the 35 pass today?
 2. How many passed before `web.py` was written?
 3. How long do all those 2-second waits take?
 
@@ -1082,7 +1105,7 @@ Answers: (1) All of them. (2) None. (3) No time. The waits are only written down
 
 **The surprise from section 02 is here too.** Python counts `NotImplementedError` as a kind of `RuntimeError`. So an empty `fetch` satisfies `pytest.raises(RuntimeError)`. Those tests still failed when `fetch` was empty, because each one also checks something else, such as the diary or the list of requests.
 
-If you run the whole suite, all tests of sections 01 to 03 pass: 57 for sections 01 and 02, and these 34. The tests of later sections fail until their code is written.
+If you run the whole suite, all tests of sections 01 to 03 pass: 57 for sections 01 and 02, and these 35. The tests of later sections fail until their code is written.
 
 ## 4. Experiment (optional, once your code passes)
 

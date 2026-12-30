@@ -81,11 +81,15 @@ from pydantic import BaseModel
 from MindMap.schema import Source, SourceType
 from MindMap.tools.fetch import FetchedPage
 from MindMap.trace import write_trace_event
+
+# Wikipedia's list of footnotes. It explains nothing, and it can be a third of a long page.
+REFERENCE_LISTS = "//ol[contains(@class, 'references')]"
 ```
 
 - `trafilatura` is the library that finds the main text on a page.
 - `Source` and `SourceType` come from the schema you froze in section 01.
 - `FetchedPage` is the label that `fetch` makes.
+- `REFERENCE_LISTS` describes a place on a page, in a small language called **XPath**. In words: every numbered list (`ol`) whose class contains `references`. That's how Wikipedia marks its list of footnotes.
 - Look at what's *missing*: no `httpx`, and no `polite_get`. This file has nothing to knock with.
 
 ```python
@@ -152,7 +156,9 @@ It's the same idea as in `fetch.py`: a small function inside the big one, so tha
 ```python
     # 1. Open the saved page and keep only the main text.
     raw = (run_dir / page.raw_file).read_bytes()
-    text = trafilatura.extract(raw, url=page.url, include_comments=False)
+    text = trafilatura.extract(
+        raw, url=page.url, include_comments=False, prune_xpath=REFERENCE_LISTS
+    )
     if not text:
         trace("found no readable text", {})
         raise RuntimeError(f"No readable text in {page.raw_file} from {page.url}")
@@ -162,10 +168,15 @@ It's the same idea as in `fetch.py`: a small function inside the big one, so tha
 
 1. The label says where the photo is, relative to the run folder. `run_dir / page.raw_file` joins them.
 2. `read_bytes()` reads the page exactly as it was saved. The library then works out which letters the bytes stand for.
-3. `extract` returns the main text, or `None`. `include_comments=False` leaves out what readers wrote below the article.
+3. `extract` returns the main text, or `None`. `include_comments=False` leaves out what readers wrote below the article. `prune_xpath` cuts away the list of footnotes before the text is copied out.
 4. If there's no text, we write in the diary and stop.
 
-Here it is on a small page:
+**Why cut the footnotes away?** On the first real page, about smart grids, that list was 30% of the text. It's only titles and dates, it explains nothing, and we'd pay the model to read it. The small marks such as `[1]` stay in the sentences.
+
+- **The alternative I rejected** is to remove lines that begin with `↑`, as most footnotes do in the clean text. But 15 of the 168 on that page began differently, and would have stayed.
+- **What it doesn't do:** other websites mark their footnotes in other ways. This only works for Wikipedia and sites built like it. The headings "References" and "External links" also stay.
+
+Here it is on a small page, without footnotes:
 
 ```python
 import trafilatura

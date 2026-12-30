@@ -60,10 +60,10 @@ Notice that both ways to fail write down their own reason. When you read the dia
             continue
         other_names = []
         for other_name in concept.other_names:
-            if find_on_page(other_name, page_text) is None:
-                reject("other_name", concept.name, other_name, "this name is not on the page")
-            else:
+            if other_name_is_on_page(other_name, page_text):
                 other_names.append(other_name)
+            else:
+                reject("other_name", concept.name, other_name, "this name is not on the page")
         said_by = concept.said_by
         if said_by is not None and find_on_page(said_by, page_text) is None:
             reject("said_by", concept.name, said_by, "this name is not on the page")
@@ -74,7 +74,7 @@ Notice that both ways to fail write down their own reason. When you read the dia
 
 If there's no proof, `continue` jumps to the next card. Nothing below it happens for this one.
 
-Then come the two details that may be removed without losing the card. Each other name is looked up, and only those on the page go into the new list. The speaker is looked up too, and replaced by `None` if they aren't there. In the schema, `None` for `said_by` honestly means "we don't know".
+Then come the two details that may be removed without losing the card. Each other name is looked up, in the singular or the plural, and only those on the page go into the new list. The speaker is looked up too, and replaced by `None` if they aren't there. In the schema, `None` for `said_by` honestly means "we don't know".
 
 We don't use the three-word rule here. A name such as "levain" has only one word, and that's normal for a name.
 

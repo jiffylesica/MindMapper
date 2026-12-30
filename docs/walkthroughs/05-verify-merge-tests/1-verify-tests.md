@@ -10,7 +10,7 @@ import json
 
 import pytest
 
-from MindMap.pipeline.verify import find_on_page, verify
+from MindMap.pipeline.verify import find_on_page, other_name_is_on_page, verify
 from MindMap.schema import Source, SourceType
 from MindMap.tools.extract import Extraction, PageFindings
 ```
@@ -180,6 +180,21 @@ AssertionError: assert 'A MIX of flo...ater that has' == 'a mix of flo...r[1] th
 
 The line with `-` is what we expected, and the line with `+` is what we got.
 
+### Other names may be in the plural
+
+```python
+@pytest.mark.parametrize("name", ["baker", "dish", "pastry"])
+def test_other_name_may_be_in_the_plural_on_the_page(name):
+    assert other_name_is_on_page(name, "Bakers fill their dishes with pastries.")
+
+
+@pytest.mark.parametrize("name", ["bake", "pastr"])
+def test_part_of_a_word_is_not_an_other_name(name):
+    assert not other_name_is_on_page(name, "Bakers fill their dishes with pastries.")
+```
+
+**What could go wrong:** the page says "ANNs", the model writes "ANN", and a good name is lost. That really happened on the first real page. The first test tries the three usual endings. The second is the other side: a piece of a word isn't a name.
+
 ## Group 2: what stays and what goes
 
 ### Good cards stay
@@ -280,14 +295,22 @@ The quote is fine, but the page says "Ana", and the card says "Anna".
 AssertionError: assert [FoundPerson(...'Anna Brook')] == []
 ```
 
+```python
+def test_a_persons_name_may_not_be_in_the_plural(tmp_path):
+    result = check(tmp_path, people=[PERSON | {"name": "Baker"}])  # the page says "Bakers"
+    assert result.findings.people == []
+```
+
+For people, we don't forgive a plural. The page says "Bakers", and that isn't a person called Baker.
+
 ### Invented details
 
 ```python
 def test_invented_details_go_but_the_concept_stays(tmp_path):
-    details = {"other_names": ["starter", "levain"], "said_by": "Louis Pasteur"}
+    details = {"other_names": ["starter", "baker", "levain"], "said_by": "Louis Pasteur"}
     result = check(tmp_path, [CONCEPT | details])
     [concept] = result.findings.concepts
-    assert concept.other_names == ["starter"]
+    assert concept.other_names == ["starter", "baker"]  # the page says "Bakers"
     assert concept.said_by is None
     assert [(item.kind, item.text) for item in result.rejected] == [
         ("other_name", "levain"),
@@ -295,7 +318,7 @@ def test_invented_details_go_but_the_concept_stays(tmp_path):
     ]
 ```
 
-The concept has its proof, but "levain" and Louis Pasteur aren't on the page. The concept must stay, *without* them. "Starter" is on the page, and stays.
+The concept has its proof, but "levain" and Louis Pasteur aren't on the page. The concept must stay, *without* them. "Starter" is on the page and stays, and so does "baker", because the page says "Bakers".
 
 **What could go wrong:** your map claims that a famous person said something. **If it fails:**
 
@@ -358,6 +381,6 @@ AssertionError: assert [] == [{'kind': 'co...on the page'}]
 
 ## Where this leaves us
 
-If these 27 are green, no quote gets through that isn't on the page, harmless differences don't cost you a card, and everything that's removed is on record.
+If these 33 are green, no quote gets through that isn't on the page, harmless differences don't cost you a card, and everything that's removed is on record.
 
 **Next:** [Part 2, The tests for merge](2-merge-tests.md)

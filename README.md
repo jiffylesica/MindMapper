@@ -68,7 +68,7 @@ Until then, a plain `python3 -m pytest` works for the schema tests if `pydantic`
 ## Safety and containment
 - Rules: `AGENT_GUIDELINES.md` (repo-only work, no secrets, no spending, no global installs). It includes a table of what is enforced by tooling and what is only advisory.
 - Enforcement: `.claude/settings.json` has permission rules (allow / ask / deny) and a sandbox setting. The strongest option is a dev container with only this repo mounted; ask for a Dockerfile if you want one.
-- The app itself writes only under `runs/`, reads only the sites in `config/MindMap.toml`, honours robots.txt, and stops at its budgets. `max_usd = 0.0` means no paid calls until you change it deliberately.
+- The app itself writes only under `runs/`, reads only the sites in `config/MindMap.toml`, honours robots.txt, and stops at its budgets. `max_usd` is the spending limit in dollars; `0.0` turns paid calls off.
 
 ## Repository structure
 
@@ -94,6 +94,8 @@ MindMapper/
 ├── src/MindMap/
 │   ├── schema.py              # section 01: the models
 │   ├── trace.py               # section 02
+│   ├── config.py              # reads and checks config/MindMap.toml
+│   ├── one_page.py            # tries the tools on one real page (walkthrough 05-first-page.md)
 │   ├── cli.py                 # `MindMap run "<topic>"`
 │   ├── tools/                 # search.py fetch.py read.py extract.py   (§03–04)
 │   ├── pipeline/              # verify.py merge.py graph.py rank.py explain.py   (§05–06)

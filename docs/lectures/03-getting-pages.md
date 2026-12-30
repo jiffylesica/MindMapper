@@ -28,7 +28,7 @@ For one picture of how the four files fit together, see `docs/web-tools-map.md`.
 Section 02 gave us a way to ask a model questions. But the model needs something to read. This section gets it.
 
 - **This section needs:** three tools, `search`, `fetch` and `read`, plus a small shared file, `web.py`. All are in `src/MindMap/tools/`.
-- **Already there:** all four files, written by Claude on 2026-12-27 at your request, and 34 tests, which all pass. Each file has its own walkthrough in `docs/walkthroughs/`: `03-web.md`, `03-fetch.md`, `03-read.md` and `03-search.md`. The tests are explained in `03-web-tests.md`.
+- **Already there:** all four files, written by Claude on 2026-12-27 at your request, and 35 tests, which all pass. Each file has its own walkthrough in `docs/walkthroughs/`: `03-web.md`, `03-fetch.md`, `03-read.md` and `03-search.md`. The tests are explained in `03-web-tests.md`.
 - **Cost:** nothing. No API key either.
 - **Decisions:** three choices were made for this section. They're in section 6, with the reasons.
 - **Claude Code craft:** `PLAN.md` puts CC06 (working with tests) and CC07 (git) around here. Ask when you want them.
@@ -825,7 +825,7 @@ Look at the order. The free checks come first, and the network comes last.
 
 **One step: open the photo, copy out the text, attach the source.**
 - *Input:* a `FetchedPage`. *Output:* a `CleanPage`: the text, a `Source`, and the name of the saved text file.
-- *Details:* call `trafilatura.extract` with the bytes, `url=page.url` and `include_comments=False`, which leaves out readers' comments. If there's no title, use the address.
+- *Details:* call `trafilatura.extract` with the bytes, `url=page.url` and `include_comments=False`, which leaves out readers' comments, and `prune_xpath`, which cuts away Wikipedia's list of footnotes. If there's no title, use the address.
 - *Can go wrong:* `extract` returns `None`, and nobody checks. Trace it and raise a `RuntimeError`.
 - *Principle:* no claim without a source. This is where text and source are joined.
 
@@ -858,6 +858,8 @@ Build one part, run the tests, and watch the number of failures fall:
 | D (done) | `fetch`: reuse a saved page | 12 | 22 |
 | E (done) | `read` | 7 | 27 |
 | F (done) | `search` | 0 | 34 |
+
+One more test came on 2026-12-30, for leaving out the footnotes. So there are 35 now.
 
 I got these numbers from a throwaway solution outside the project. Yours may differ slightly if you build in another order.
 
@@ -896,7 +898,7 @@ I got these numbers from a throwaway solution outside the project. Yours may dif
 1. Read the decisions in section 6, and check that you agree with the reasons.
 2. Read `docs/walkthroughs/03-web-tests.md`, one group at a time.
 3. Read the four code walkthroughs: `03-web.md`, `03-fetch.md`, `03-read.md`, then `03-search.md`.
-4. Add to `config/MindMap.toml`: your `user_agent`, a wait of 5 seconds for searches (pages keep 2), and a trust tier and source type for each allowed site.
+4. Done on 2026-12-30: `config/MindMap.toml` has your `user_agent`, a wait of 5 seconds for searches (pages keep 2), and a trust tier and source type for each allowed site.
 5. **First real visit.** The tests all pass, so once your project page exists, run this in your own terminal. It makes three requests to Wikipedia and costs nothing. My own commands can't reach Wikipedia from this project, because its safety settings block that.
 
 ```python
@@ -908,7 +910,7 @@ from MindMap.tools.search import search
 from MindMap.tools.web import make_client
 
 run_dir = Path("runs/first-visit")
-client = make_client("MindMapper/0.0 (put your contact details here)")
+client = make_client("MindMapper/0.0.1 (https://github.com/jiffylesica/MindMapper)")
 
 results = search("bicycle", run_dir, client=client, reason="first try", wait_seconds=5.0)
 print([result.title for result in results[:3]])

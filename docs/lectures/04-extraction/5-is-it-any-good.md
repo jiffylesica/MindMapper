@@ -84,7 +84,7 @@ One limit to know about: we send each page whole. With a very long page, a model
 
 ## Your first real page
 
-You need an API key for this, so it can wait. When you're ready:
+You need an API key for this, so it can wait. When you're ready, [the first-page walkthrough](../../walkthroughs/05-first-page.md) has the commands. In short:
 
 1. Pick one page you find interesting. Read it, and write down what you'd want from it.
 2. Choose a model, look up its current price, and set a small `max_usd`.

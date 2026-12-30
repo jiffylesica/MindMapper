@@ -28,7 +28,7 @@ If you only test one side, you can pass by being extreme. A `verify` that reject
 
 | Part | Tests |
 |---|---|
-| [1. The tests for verify](05-verify-merge-tests/1-verify-tests.md) | 27 |
+| [1. The tests for verify](05-verify-merge-tests/1-verify-tests.md) | 33 |
 | [2. The tests for merge](05-verify-merge-tests/2-merge-tests.md) | 23 |
 
 ## Running them
@@ -37,7 +37,7 @@ If you only test one side, you can pass by being extreme. A `verify` that reject
 .venv/bin/python -m pytest tests/test_verify.py tests/test_merge.py -q
 ```
 
-All 50 pass. To check the tests themselves, I made 40 changes to the two files that should break something. The first time, 37 were noticed. Two showed that a test was missing something, and I made those tests stricter. The third showed that a line of code was more careful than it needed to be, so I simplified it. The failure messages that you'll see in the two parts are real. They come from these broken versions, and I've shortened the long ones.
+All 56 pass. To check the tests themselves, I made 40 changes to the two files that should break something. The first time, 37 were noticed. Two showed that a test was missing something, and I made those tests stricter. The third showed that a line of code was more careful than it needed to be, so I simplified it. The failure messages that you'll see in the two parts are real. They come from these broken versions, and I've shortened the long ones.
 
 ## What a green result doesn't tell you
 

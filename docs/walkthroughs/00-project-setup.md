@@ -1,6 +1,6 @@
 # Walkthrough 00: project setup
 
-Covers `pyproject.toml`, `.gitignore`, `.env.example`, `config/MindMap.toml` and the stubs in `src/MindMap/`. Matches the files as they exist on 2026-12-27.
+Covers `pyproject.toml`, `.gitignore`, `.env.example`, `config/MindMap.toml` and the stubs in `src/MindMap/`. Matches the files as they exist on 2026-12-30.
 
 In the flowcharts, blue is data, purple is work being done, green is a good result and red is an error or a stop.
 
@@ -50,15 +50,12 @@ Two of these files are written in **TOML**, a simple format for settings. It has
 | `max_steps = 30` | A setting and its value |
 | `# some words` | A note for people. The computer ignores it |
 
-Square brackets *after* an equals sign are different: `testpaths = ["tests"]` is a list.
+Square brackets *after* an equals sign are different: `testpaths = ["tests"]
+# pytest looks at every item in this folder. The file with the real keys is none of its business.
+addopts = "--ignore=.env"
+```
 
-### Group 1: `pyproject.toml`
-
-*Question: what is this project, and what does it need?*
-
-**Name and version**
-
-```toml
+- **`addopts`** adds something to every test command. Here it says: skip `.env`. pytest looks at everything in the project folder to find tests, and it stopped with an error when Claude ran it, because Claude isn't allowed to touch that file. The tests don't need your keys.toml
 [project]
 name = "mindmap"
 version = "0.0.1"
@@ -236,23 +233,29 @@ It lists the *names* of the keys with nothing filled in. You copy it to `.env` a
 **The model**
 
 ```toml
-# Central config. Nothing here is a verified price or limit: check current docs before relying on any value.
+# Central config, read by src/MindMap/config.py. Prices and rules change: check the current docs.
 
 [model]
-# Set in section 02 after checking the current Anthropic model docs. Never hardcode a name elsewhere.
-name = ""
+# The only place where a model is named. Its prices are in dollars per million tokens, from
+# https://platform.claude.com/docs/en/about-claude/pricing . Change them together with the name.
+name = "claude-opus-5-6"
+input_usd_per_mtok = 4.0
+output_usd_per_mtok = 20.0
+prices_checked = 2026-12-30
+# The longest answer we pay for. The model's thinking counts too.
+max_tokens = 16000
 ```
 
-It's blank on purpose. You choose a model after checking the current docs, and this is the only place its name is written.
+It was blank until 2026-12-30, when you chose a model for the first real page. This is the only place where its name is written. The prices and the other new settings are explained in [the first-page walkthrough](05-first-page/1-the-settings.md).
 
 **The limits**
 
 ```toml
 [budget]
-# Hard limits per run. All spending is OFF until you set max_usd above 0 and say "run".
+# Hard limits per run. Set max_usd to 0.0 to turn all spending off.
 max_steps = 30
 max_pages = 40
-max_usd = 0.0
+max_usd = 1.0
 max_seconds = 600
 ```
 
@@ -260,21 +263,23 @@ max_seconds = 600
 |---|---|
 | `max_steps` | The agent has taken 30 steps |
 | `max_pages` | It has downloaded 40 pages |
-| `max_usd` | It would spend more than 0 dollars |
+| `max_usd` | It would spend more than 1 dollar |
 | `max_seconds` | Ten minutes have passed |
 
 - 30, 40 and 600 are starting guesses, not recommendations.
-- **Trap: a number in a file stops nothing by itself.** Code has to read it and obey it. You'll write that code in section 08.
+- **Trap: a number in a file stops nothing by itself.** Code has to read it and obey it. `max_usd` is obeyed since 2026-12-30. The other three wait for section 08.
 
 **Good manners**
 
 ```toml
 [politeness]
+# Tells websites who we are and where to find us. No personal details.
+user_agent = "MindMapper/0.0.1 (https://github.com/jiffylesica/MindMapper)"
 seconds_between_requests = 2.0
-respect_robots_txt = true
+seconds_before_search = 5.0
 ```
 
-Wait two seconds between requests. Obey `robots.txt`, the file where a website says what automated visitors may do.
+Say who we are, and wait between requests: two seconds for pages, and five before a search. We also always obey `robots.txt`, the file where a website says what automated visitors may do. That isn't a setting, because it shouldn't be possible to turn it off.
 
 **Trust tiers**
 
@@ -307,15 +312,17 @@ print(settings)
 **The guest list**
 
 ```toml
-# The ONLY sites the app may contact. Add entries deliberately (section 03).
-[sources]
-allowed_domains = [
-    "en.wikipedia.org",
-    "www.wikidata.org",
-]
+# The ONLY sites the app may contact, and how far we trust each. Add entries deliberately.
+[sites."en.wikipedia.org"]
+trust_tier = 2
+source_type = "reference"
+
+[sites."www.wikidata.org"]
+trust_tier = 2
+source_type = "reference"
 ```
 
-These are the only sites the app may contact. Adding a line here widens what it can reach, so do it on purpose.
+These are the only sites the app may contact, and how far we trust each. Adding one here widens what it can reach, so do it on purpose.
 
 - **Why this way, for the whole file.** The rejected alternative is scattering these values through the code. They'd be hard to find and hard to review.
 
