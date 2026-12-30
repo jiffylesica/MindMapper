@@ -266,7 +266,7 @@ Answers in section 16.
 - **Time and tools:** 15 minutes. Claude Code in the repo, a fresh session.
 - **Goal:** see context grow with your own eyes.
 - **Worked example first.** Someone runs `/context` at session start and sees about 5% used (mostly instruction files). They ask Claude to read a long file and run `/context` again: usage rises noticeably. They conclude "that read cost about X percent of my window".
-- **Your task:** (1) In a fresh session run `/context`; note the biggest items and the total. (2) Ask Claude: "Read `docs/lectures/01-ontology-schema.md` and tell me only its title." (3) Run `/context` again; note the change. (4) Say in one sentence why one word of answer cost so much.
+- **Your task:** (1) In a fresh session run `/context`; note the biggest items and the total. (2) Ask Claude: "Read [lecture 01](../01-ontology-schema/0-overview.md) and tell me only its title." (3) Run `/context` again; note the change. (4) Say in one sentence why one word of answer cost so much.
 - **What "done" looks like:** two readings of `/context`, the difference, and your one-sentence explanation.
 - **Stuck?** Rung 1: *Where did the file's contents go after Claude read them?* Rung 2: remember tool results stay in the window.
 

@@ -1,6 +1,6 @@
 # Part 1: Is the quote on the page?
 
-*Lecture 05 · [Overview](../05-verify-and-merge.md) · Next: [Part 2, What else needs proof?](2-what-else-needs-proof.md)*
+*Lecture 05 · [Overview](0-overview.md) · Next: [Part 2, What else needs proof?](2-what-else-needs-proof.md)*
 
 **The question for this part:** when are two sentences "the same", if they aren't letter for letter?
 

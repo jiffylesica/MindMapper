@@ -1,6 +1,6 @@
 # Reference for lecture 05
 
-*[Overview](../05-verify-and-merge.md)*
+*[Overview](0-overview.md)*
 
 Only for looking things up. Everything here is explained in the parts.
 

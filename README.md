@@ -8,6 +8,7 @@ Claude Code is the **primary developer and your lecturer**. You direct the work 
 
 | You | Claude Code |
 |---|---|
+| Do what costs money, needs your password or key, publishes, or installs something | Runs every other command itself |
 | Choose what to work on | Writes the lecture, tests, code and walkthroughs for that section |
 | Make the design decisions | Explains the options, recommends one, and asks before building on it |
 | Read, ask questions, explain back | Answers, and improves the documents where they were unclear |
@@ -33,11 +34,11 @@ claude
 3. Pick one task: "next section", a question about something you read, or a Claude Code craft lesson.
 
 ### Working through a section
-1. Read `docs/lectures/NN-name.md` (it ends with an explain-back checklist).
+1. Open the reading guide, [`docs/README.md`](docs/README.md). It lists every lecture and walkthrough in reading order. Read the lecture of the section.
 2. The "predict first" questions and the exercises are optional; take your own notes and ask follow-up questions in chat instead if you prefer.
 3. Settle the design decisions Claude asks about.
 4. Run the section's tests (see below). Predicting the result first is optional.
-5. Read the matching `docs/walkthroughs/` files for the code and the tests.
+5. Read the walkthroughs that follow the lecture in the reading guide.
 6. Tick the explain-back items in `PROGRESS.md` only when you can answer them aloud.
 7. Say "next section" to go on (lectures are written just in time).
 
@@ -68,7 +69,7 @@ Until then, a plain `python3 -m pytest` works for the schema tests if `pydantic`
 ## Safety and containment
 - Rules: `AGENT_GUIDELINES.md` (repo-only work, no secrets, no spending, no global installs). It includes a table of what is enforced by tooling and what is only advisory.
 - Enforcement: `.claude/settings.json` has permission rules (allow / ask / deny) and a sandbox setting. The strongest option is a dev container with only this repo mounted; ask for a Dockerfile if you want one.
-- The app itself writes only under `runs/`, reads only the sites in `config/MindMap.toml`, honours robots.txt, and stops at its budgets. `max_usd = 0.0` means no paid calls until you change it deliberately.
+- The app itself writes only under `runs/`, reads only the sites in `config/MindMap.toml`, honours robots.txt, and stops at its budgets. `max_usd` is the spending limit in dollars; `0.0` turns paid calls off.
 
 ## Repository structure
 
@@ -87,6 +88,7 @@ MindMapper/
 ├── pyproject.toml             # dependencies, pytest and ruff config
 ├── config/MindMap.toml        # model name, budgets, politeness, trust tiers, allowed sites
 ├── docs/
+│   ├── README.md                 # the reading guide: what to read, in which order
 │   ├── lecture-standard.md       # the quality bar every lecture must meet
 │   ├── lectures/                 # one lecture per section (00 to 05 written so far)
 │   │   └── cc/                   # Claude Code lessons (CC00 getting started, CC01, CC02 so far)
@@ -94,6 +96,8 @@ MindMapper/
 ├── src/MindMap/
 │   ├── schema.py              # section 01: the models
 │   ├── trace.py               # section 02
+│   ├── config.py              # reads and checks config/MindMap.toml
+│   ├── one_page.py            # tries the tools on one real page (walkthrough 18)
 │   ├── cli.py                 # `MindMap run "<topic>"`
 │   ├── tools/                 # search.py fetch.py read.py extract.py   (§03–04)
 │   ├── pipeline/              # verify.py merge.py graph.py rank.py explain.py   (§05–06)

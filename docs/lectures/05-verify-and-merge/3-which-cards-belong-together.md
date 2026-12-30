@@ -1,6 +1,6 @@
 # Part 3: Which cards belong together?
 
-*Lecture 05 · [Overview](../05-verify-and-merge.md) · Previous: [Part 2](2-what-else-needs-proof.md) · Next: [Part 4, What does the joined concept keep?](4-what-we-keep.md)*
+*Lecture 05 · [Overview](0-overview.md) · Previous: [Part 2](2-what-else-needs-proof.md) · Next: [Part 4, What does the joined concept keep?](4-what-we-keep.md)*
 
 **The question for this part:** when are two names the same concept?
 

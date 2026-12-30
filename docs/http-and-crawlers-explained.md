@@ -288,4 +288,4 @@ Each part of our code has its place in this guide:
 - MDN, what a crawler is: https://developer.mozilla.org/en-US/docs/Glossary/Crawler
 - Google, how its search crawls: https://developers.google.com/search/docs/fundamentals/how-search-works
 - The `robots.txt` standard: https://www.rfc-editor.org/rfc/rfc9309.html
-- Our version of all this: `docs/lectures/03-getting-pages.md`
+- Our version of all this: [lecture 03](lectures/03-getting-pages/0-overview.md)

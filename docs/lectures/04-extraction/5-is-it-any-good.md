@@ -1,6 +1,6 @@
 # Part 5: Is it any good?
 
-*Lecture 04 · [Overview](../04-extraction.md) · Previous: [Part 4](4-putting-it-together.md)*
+*Lecture 04 · [Overview](0-overview.md) · Previous: [Part 4](4-putting-it-together.md)*
 
 **The question for this part:** how do we judge the results, and make them better?
 
@@ -84,7 +84,7 @@ One limit to know about: we send each page whole. With a very long page, a model
 
 ## Your first real page
 
-You need an API key for this, so it can wait. When you're ready:
+You need an API key for this, so it can wait. When you're ready, [the first-page walkthrough](../../walkthroughs/18-first-page/0-overview.md) has the commands. In short:
 
 1. Pick one page you find interesting. Read it, and write down what you'd want from it.
 2. Choose a model, look up its current price, and set a small `max_usd`.
@@ -116,4 +116,4 @@ If you look down the last column, you'll see that no problem is *completely* gon
 - Why does our code fill in the address, and not the model?
 - All tests are green. What do you still not know?
 
-**What's next:** read [the tests walkthrough](../../walkthroughs/04-extract-tests.md), or go straight to building. Section 05 picks up where this ends: it takes these candidates and checks every quote.
+**What's next:** read [the tests walkthrough](../../walkthroughs/14-extract-tests/0-overview.md), or go straight to building. Section 05 picks up where this ends: it takes these candidates and checks every quote.

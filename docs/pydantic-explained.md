@@ -652,8 +652,8 @@ Answers are below.
 
 ## 15. Where to go next
 
-- Your own schema, block by block: `docs/walkthroughs/01-schema.md`
-- The design reasons behind it: `docs/lectures/01-ontology-schema.md`
+- Your own schema, block by block: [walkthrough 03](walkthroughs/03-schema/0-overview.md)
+- The design reasons behind it: [lecture 01](lectures/01-ontology-schema/0-overview.md)
 
 Official docs (checked 2026-12-21):
 [models](https://pydantic.dev/docs/validation/latest/concepts/models/) ·

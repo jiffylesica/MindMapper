@@ -15,7 +15,7 @@ from MindMap.tools.read import CleanPage
 from MindMap.trace import write_trace_event
 
 # The standing instructions for the model. Every line is explained in
-# docs/walkthroughs/04-extract/1-the-instructions.md.
+# docs/walkthroughs/13-extract/1-the-instructions.md.
 SYSTEM_PROMPT = """\
 You help build a concept map: a picture of the main ideas in a field, made for newcomers.
 You get one web page and a topic. Fill in the form with what the page says about the topic.

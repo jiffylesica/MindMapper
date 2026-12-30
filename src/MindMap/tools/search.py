@@ -1,6 +1,6 @@
 """Tool: search (section 03). Asks Wikipedia which pages match some words.
 
-Spec: docs/lectures/03-getting-pages.md, section 7. Tests: tests/test_web.py, group 6.
+Spec: docs/lectures/03-getting-pages/0-overview.md, section 7. Tests: tests/test_web.py, group 6.
 """
 import hashlib
 import html

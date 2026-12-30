@@ -1,6 +1,6 @@
 # Part 4: What does the joined concept keep?
 
-*Lecture 05 · [Overview](../05-verify-and-merge.md) · Previous: [Part 3](3-which-cards-belong-together.md) · Next: [Part 5, Putting it together](5-putting-it-together.md)*
+*Lecture 05 · [Overview](0-overview.md) · Previous: [Part 3](3-which-cards-belong-together.md) · Next: [Part 5, Putting it together](5-putting-it-together.md)*
 
 **The question for this part:** what happens to the definitions, the people and the links when cards are joined?
 

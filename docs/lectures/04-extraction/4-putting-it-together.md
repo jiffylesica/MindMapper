@@ -1,6 +1,6 @@
 # Part 4: Putting it together
 
-*Lecture 04 · [Overview](../04-extraction.md) · Previous: [Part 3](3-when-the-page-gives-orders.md) · Next: [Part 5, Is it any good?](5-is-it-any-good.md)*
+*Lecture 04 · [Overview](0-overview.md) · Previous: [Part 3](3-when-the-page-gives-orders.md) · Next: [Part 5, Is it any good?](5-is-it-any-good.md)*
 
 **The question for this part:** what exactly will we build?
 
@@ -133,7 +133,7 @@ This is the short version, for when you're building or reading the code.
 3. Turn the answer into a `PageFindings`. If that fails, trace it and raise a `RuntimeError`.
 4. Make the `Extraction`, save it as `extracted/<name of the clean file>.json`, and trace it. The diary line has `clean_file` and `topic` as inputs, and the numbers of `concepts`, `people` and `links` as outputs.
 
-**`SYSTEM_PROMPT`** is the text we finished in part 3, with a few additions, such as what counts as a concept. It's in the file now, and [the code walkthrough](../../walkthroughs/04-extract/1-the-instructions.md) explains it line by line. As you read it, ask yourself: do I agree, and do I know why it's there? It's one of the few places in this project where wording matters more than code.
+**`SYSTEM_PROMPT`** is the text we finished in part 3, with a few additions, such as what counts as a concept. It's in the file now, and [the code walkthrough](../../walkthroughs/13-extract/1-the-instructions.md) explains it line by line. As you read it, ask yourself: do I agree, and do I know why it's there? It's one of the few places in this project where wording matters more than code.
 
 **The order to build it in,** and how many tests should fail after each step:
 

@@ -1,6 +1,6 @@
 # Part 5: Putting it together
 
-*Lecture 05 · [Overview](../05-verify-and-merge.md) · Previous: [Part 4](4-what-we-keep.md)*
+*Lecture 05 · [Overview](0-overview.md) · Previous: [Part 4](4-what-we-keep.md)*
 
 **The question for this part:** what exactly did we build?
 
@@ -56,7 +56,7 @@ This is the short version, for when you're reading the code.
 
 1. Read the clean text from the run folder.
 2. Drop each item whose excerpt has fewer than 3 words or isn't on the page. In the others, put the page's own words in place of the excerpt.
-3. Remove other names and speakers that aren't on the page. Drop a person whose name isn't there.
+3. Remove other names and speakers that aren't on the page. An other name may be there in the plural. Drop a person whose name isn't there.
 4. Save it as `verified/<name of the clean file>.json`. Write one diary line, with the counts and everything that was rejected.
 
 **`merge(pages, run_dir, *, reason)`** returns a `MergedFindings`:
@@ -69,7 +69,7 @@ This is the short version, for when you're reading the code.
 
 Neither step uses the network or a model, and neither raises an error over bad cards. A page where nothing survives is a valid result: an empty one.
 
-**The 50 tests:** 17 are about `find_on_page`, 10 about the rest of `verify`, and 23 about `merge`. If you ever rebuild it, take that order.
+**The 56 tests:** 22 are about finding a quote or a name, 11 about the rest of `verify`, and 23 about `merge`. If you ever rebuild it, take that order.
 
 ```bash
 .venv/bin/python -m pytest tests/test_verify.py tests/test_merge.py -q
@@ -101,7 +101,7 @@ Here's what became of each problem in this lecture:
 | One idea on several cards | Join by name and stated other names | The same idea under unrelated names |
 | Several definitions | Keep them all, each with its proof | We don't say whether they disagree |
 
-All of this was tested with cards that I wrote. No real model's cards have been through it yet. The first real page will show how carefully a model copies its quotes, and so how many cards we lose. Look at the `rejected` list in the diary first. If good cards are in there, that's the place to improve.
+**What the first real page showed.** On 2026-12-30, we tried Wikipedia's long page about smart grids. The model copied all 8 quotes letter for letter, so no card was lost. But the `rejected` list had two good other names in it: "ANN" and "neural network". The page only has "ANNs" and "Neural networks". So the rule was too strict, and now a regular plural counts too. That's why it's worth reading that list.
 
 **Can you explain it?** If you'd like to check yourself, try answering these aloud:
 
@@ -111,4 +111,4 @@ All of this was tested with cards that I wrote. No real model's cards have been 
 - Three pages say "mother". When do they become one concept, and when not?
 - `contested` is `False`. What does that tell you, and what doesn't it?
 
-**What's next:** the walkthroughs of [verify](../../walkthroughs/05-verify.md) and [merge](../../walkthroughs/05-merge.md) show the code itself. Section 06 takes `merged.json`, turns it into a graph, and works out which concepts belong in the middle.
+**What's next:** the walkthroughs of [verify](../../walkthroughs/15-verify/0-overview.md) and [merge](../../walkthroughs/16-merge/0-overview.md) show the code itself. Section 06 takes `merged.json`, turns it into a graph, and works out which concepts belong in the middle.

@@ -1,6 +1,6 @@
 """Append-only trace.jsonl writer (section 02).
 
-Spec: docs/lectures/02-llm-client-and-trace.md, section 7. Tests: tests/test_trace.py.
+Spec: docs/lectures/02-llm-client-and-trace/0-overview.md, section 7. Tests: tests/test_trace.py.
 """
 import json
 from datetime import UTC, datetime

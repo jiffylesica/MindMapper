@@ -2,21 +2,21 @@
 
 This is how lectures (`docs/lectures/`), walkthroughs (`docs/walkthroughs/`) and Claude Code lessons (`docs/lectures/cc/`) are written. **Reread it before writing one, and check the result against the list at the end.**
 
-**Models to copy:** `docs/pydantic-explained.md` for building up an idea slowly, and `docs/lectures/04-extraction.md` with its folder for the structure.
+**Models to copy:** `docs/pydantic-explained.md` for building up an idea slowly, and [lecture 04](lectures/04-extraction/0-overview.md) with its folder for the structure.
 
-Changed on 2026-12-27, after Jiffy found the first version of lecture 04 cryptic, arbitrary in its sections, too compressed, and overwhelming as one long file. Documents written before that date still have the old, single-file form. Convert one when Jiffy asks.
+Changed on 2026-12-27, after Jiffy found the first version of lecture 04 cryptic, arbitrary in its sections, too compressed, and overwhelming as one long file. Documents written before that date (lectures 00 to 03, walkthroughs 01 to 12) still have everything in one long `0-overview.md`. Divide one into parts when Jiffy asks.
 
 ## Who we write for
 
 Jiffy is building something like this for the first time. They're a capable reader who knows some Python and git, but not web, AI or software-design terms. If a sentence only makes sense to someone who already knows the topic, it has failed.
 
-## Structure: a main file and a folder of parts
+## Structure: one folder for each document
 
-Every lecture and walkthrough has two layers:
+**Every lecture and walkthrough is a folder, and its first file is always `0-overview.md`.** Nothing lies loose next to the folders. It has two layers:
 
 ```
-docs/lectures/04-extraction.md            the main file: short, read first
-docs/lectures/04-extraction/              its parts
+docs/lectures/04-extraction/
+    0-overview.md                         the main file: short, read first
     1-ask-for-a-form.md
     2-show-the-sentence.md
     ...
@@ -31,7 +31,13 @@ docs/lectures/04-extraction/              its parts
 3. The explanation, building up step by step.
 4. **"Where this leaves us"**: a real conclusion. What was solved, how, what is *not* solved, and where that gets handled. This leads into the next part.
 
-Number the files so that the order is clear. Give a part a name that says what it's about, not a category such as "Concepts".
+**Numbers show the reading order, and no number is used twice.**
+- *Lectures* have the number of their section.
+- *Walkthroughs* have one running number across all sections (01, 02, 03...). A new one gets the next free number. Within a section, the code comes before its tests.
+- Under the title of each `0-overview.md` is a line with links: what to read before it, and what after it.
+- `docs/README.md` is the reading guide. Add each new document there in the same turn.
+
+Number the parts too, so that the order is clear. Give a part a name that says what it's about, not a category such as "Concepts".
 
 ## How to divide the material
 

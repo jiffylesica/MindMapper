@@ -1,6 +1,6 @@
 """Tool: fetch (section 03). Downloads one page, politely, and saves it as it arrived.
 
-Spec: docs/lectures/03-getting-pages.md, section 7. Tests: tests/test_web.py, groups 2 to 4 and 7.
+Spec: docs/lectures/03-getting-pages/0-overview.md, section 7. Tests: tests/test_web.py, groups 2 to 4 and 7.
 """
 import datetime
 import hashlib

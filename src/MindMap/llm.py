@@ -1,6 +1,6 @@
-"""The only place the app talks to a language model (section 02).
+"""Every question to a model goes through call_llm; only this file uses Anthropic (section 02).
 
-Spec: docs/lectures/02-llm-client-and-trace.md, section 7. Tests: tests/test_llm.py.
+Spec: docs/lectures/02-llm-client-and-trace/0-overview.md, section 7. Tests: tests/test_llm.py.
 """
 import hashlib
 import json
