@@ -1,12 +1,12 @@
 """Reads config/MindMap.toml and checks it. The settings themselves are in that file.
 
-Tests: tests/test_config.py. Walkthrough: docs/walkthroughs/05-first-page/1-the-settings.md.
+Tests: tests/test_config.py. Walkthrough: docs/walkthroughs/18-first-page/1-the-settings.md.
 """
 import datetime
 import tomllib
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from MindMap.schema import MAX_TRUST_TIER, MIN_TRUST_TIER, SourceType, StrictModel
 
@@ -14,11 +14,15 @@ CONFIG_FILE = Path(__file__).parents[2] / "config" / "MindMap.toml"
 
 
 class ModelSettings(StrictModel):
-    name: str = Field(min_length=1)
     input_usd_per_mtok: float = Field(gt=0)
     output_usd_per_mtok: float = Field(gt=0)
     prices_checked: datetime.date
     max_tokens: int = Field(gt=0)
+    max_input_tokens: int | None = Field(default=None, gt=0)  # the prices hold up to here
+
+
+class TaskSettings(StrictModel):
+    extract: str
 
 
 class BudgetSettings(StrictModel):
@@ -41,11 +45,18 @@ class SiteSettings(StrictModel):
 
 
 class Settings(StrictModel):
-    model: ModelSettings
+    tasks: TaskSettings
+    models: dict[str, ModelSettings]
     budget: BudgetSettings
     politeness: PolitenessSettings
     trust_tiers: dict[str, str]  # what each number means, for people to read
     sites: dict[str, SiteSettings]
+
+    @model_validator(mode="after")
+    def check_tasks_name_known_models(self) -> "Settings":
+        if self.tasks.extract not in self.models:
+            raise ValueError(f"tasks.extract names an unknown model: {self.tasks.extract}")
+        return self
 
 
 def load_settings(config_file: Path = CONFIG_FILE) -> Settings:

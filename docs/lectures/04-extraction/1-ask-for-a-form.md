@@ -1,6 +1,6 @@
 # Part 1: Ask for a form
 
-*Lecture 04 · [Overview](../04-extraction.md) · Next: [Part 2, Make it show the sentence](2-show-the-sentence.md)*
+*Lecture 04 · [Overview](0-overview.md) · Next: [Part 2, Make it show the sentence](2-show-the-sentence.md)*
 
 **The question for this part:** how do we get an answer that a program can use?
 

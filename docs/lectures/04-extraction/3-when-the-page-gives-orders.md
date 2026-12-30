@@ -1,6 +1,6 @@
 # Part 3: When the page gives orders
 
-*Lecture 04 · [Overview](../04-extraction.md) · Previous: [Part 2](2-show-the-sentence.md) · Next: [Part 4, Putting it together](4-putting-it-together.md)*
+*Lecture 04 · [Overview](0-overview.md) · Previous: [Part 2](2-show-the-sentence.md) · Next: [Part 4, Putting it together](4-putting-it-together.md)*
 
 **The question for this part:** what if a page tries to trick the model, and what do we do about it?
 

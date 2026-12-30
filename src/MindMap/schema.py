@@ -1,6 +1,6 @@
 """Ontology schema (section 01): the typed shapes every stage passes around.
 
-Spec: docs/lectures/01-ontology-schema.md. Tests: tests/test_schema.py.
+Spec: docs/lectures/01-ontology-schema/0-overview.md. Tests: tests/test_schema.py.
 """
 import datetime
 from enum import Enum

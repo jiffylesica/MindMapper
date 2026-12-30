@@ -1,6 +1,6 @@
 # Part 2: Make it show the sentence
 
-*Lecture 04 · [Overview](../04-extraction.md) · Previous: [Part 1](1-ask-for-a-form.md) · Next: [Part 3, When the page gives orders](3-when-the-page-gives-orders.md)*
+*Lecture 04 · [Overview](0-overview.md) · Previous: [Part 1](1-ask-for-a-form.md) · Next: [Part 3, When the page gives orders](3-when-the-page-gives-orders.md)*
 
 **The question for this part:** how do we notice when the model makes something up?
 

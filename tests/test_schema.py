@@ -1,7 +1,7 @@
 """Acceptance tests for section 01: the ontology schema.
 
 They fail (ImportError first) until you write src/MindMap/schema.py.
-Spec: docs/lectures/01-ontology-schema.md. Fixtures: fixtures/toy/.
+Spec: docs/lectures/01-ontology-schema/0-overview.md. Fixtures: fixtures/toy/.
 """
 import json
 from pathlib import Path

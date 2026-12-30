@@ -1,6 +1,6 @@
 # Part 5: Putting it together
 
-*Lecture 05 · [Overview](../05-verify-and-merge.md) · Previous: [Part 4](4-what-we-keep.md)*
+*Lecture 05 · [Overview](0-overview.md) · Previous: [Part 4](4-what-we-keep.md)*
 
 **The question for this part:** what exactly did we build?
 
@@ -111,4 +111,4 @@ Here's what became of each problem in this lecture:
 - Three pages say "mother". When do they become one concept, and when not?
 - `contested` is `False`. What does that tell you, and what doesn't it?
 
-**What's next:** the walkthroughs of [verify](../../walkthroughs/05-verify.md) and [merge](../../walkthroughs/05-merge.md) show the code itself. Section 06 takes `merged.json`, turns it into a graph, and works out which concepts belong in the middle.
+**What's next:** the walkthroughs of [verify](../../walkthroughs/15-verify/0-overview.md) and [merge](../../walkthroughs/16-merge/0-overview.md) show the code itself. Section 06 takes `merged.json`, turns it into a graph, and works out which concepts belong in the middle.

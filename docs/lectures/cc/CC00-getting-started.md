@@ -158,7 +158,7 @@ For *file edits*, "don't ask again" lasts only until the session ends.
 
 **How to decide.** Ask yourself three things. Do I understand it? Is it inside this folder? Could it delete or send something I can't get back? If you're unsure, say no and ask, "What does this do, and why?" Saying no costs you nothing.
 
-**In this project.** The lists are in `.claude/settings.json`, explained in `docs/walkthroughs/00-agent-guardrails.md`. Even after you say yes, a command can fail with "not permitted". That's usually the sandbox, not a bug.
+**In this project.** The lists are in `.claude/settings.json`, explained in [walkthrough 02](../../walkthroughs/02-agent-guardrails/0-overview.md). Even after you say yes, a command can fail with "not permitted". That's usually the sandbox, not a bug.
 
 ### 5.6 Stopping and undoing
 

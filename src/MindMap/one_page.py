@@ -3,7 +3,9 @@
     .venv/bin/python -m MindMap.one_page URL --topic "TOPIC"              free
     .venv/bin/python -m MindMap.one_page URL --topic "TOPIC" --ask-model  costs money
 
-Tests: tests/test_one_page.py. Walkthrough: docs/walkthroughs/05-first-page.md.
+Add --model NAME to use another model from config/MindMap.toml.
+
+Tests: tests/test_one_page.py. Walkthrough: docs/walkthroughs/18-first-page/0-overview.md.
 """
 import argparse
 import json
@@ -15,7 +17,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from MindMap.config import Settings, load_settings
+from MindMap.config import ModelSettings, Settings, load_settings
 from MindMap.llm import anthropic_send
 from MindMap.pipeline.verify import VerifiedPage, verify
 from MindMap.tools.extract import build_request, extract
@@ -41,11 +43,12 @@ def spent_so_far(run_dir: Path) -> float:
     return sum(json.loads(line)["cost_usd"] for line in lines)
 
 
-def highest_cost(page: CleanPage, topic: str, settings: Settings) -> float:
+def highest_cost(page: CleanPage, topic: str, name: str, model: ModelSettings) -> float:
     """Estimate the cost of one question if the answer is as long as we allow."""
-    model = settings.model
-    request = build_request(page, topic=topic, model=model.name, max_tokens=model.max_tokens)
+    request = build_request(page, topic=topic, model=name, max_tokens=model.max_tokens)
     input_tokens = len(json.dumps(request, ensure_ascii=False)) / CHARACTERS_PER_TOKEN
+    if model.max_input_tokens is not None and input_tokens > model.max_input_tokens:
+        raise RuntimeError(f"Page too long for {name}: about {input_tokens:.0f} tokens")
     input_cost = input_tokens * model.input_usd_per_mtok / 1_000_000
     return input_cost + model.max_tokens * model.output_usd_per_mtok / 1_000_000
 
@@ -116,17 +119,22 @@ def main(
     parser.add_argument("url")
     parser.add_argument("--topic", required=True)
     parser.add_argument("--ask-model", action="store_true", help="costs money")
+    parser.add_argument("--model", help="a model from config/MindMap.toml")
     choices = parser.parse_args(arguments)
     settings = settings or load_settings()
     client = client or make_client(settings.politeness.user_agent)
+    name = choices.model or settings.tasks.extract
+    if name not in settings.models:
+        raise RuntimeError(f"Model not in config/MindMap.toml: {name}")
+    model = settings.models[name]
 
     # 1. The free part: get the page, and say what a question would cost.
     page = get_clean_page(choices.url, run_dir, settings=settings, client=client, sleep=sleep)
     spent = spent_so_far(run_dir)
-    cost = highest_cost(page, choices.topic, settings)
+    cost = highest_cost(page, choices.topic, name, model)
     print(f"Page:  {page.source.title} ({len(page.text)} characters)")
     print(f"Text:  {run_dir / page.clean_file}")
-    print(f"Model: {settings.model.name}")
+    print(f"Model: {name}")
     print(f"One question costs at most about ${cost:.2f}.")
     print(f"Spent so far: ${spent:.2f} of ${settings.budget.max_usd:.2f}.")
     if not choices.ask_model:
@@ -149,21 +157,31 @@ def main(
             raise RuntimeError("This question could go over max_usd in config/MindMap.toml")
         return send(request)
 
+    started = time.monotonic()
     extraction = extract(
         page,
         run_dir,
         topic=choices.topic,
         send=send_within_budget,
-        model=settings.model.name,
-        max_tokens=settings.model.max_tokens,
+        model=name,
+        max_tokens=model.max_tokens,
         reason=REASON,
-        input_usd_per_mtok=settings.model.input_usd_per_mtok,
-        output_usd_per_mtok=settings.model.output_usd_per_mtok,
+        input_usd_per_mtok=model.input_usd_per_mtok,
+        output_usd_per_mtok=model.output_usd_per_mtok,
         max_usd=settings.budget.max_usd,
         spent_usd=spent,
     )
-    show(verify(extraction, run_dir, reason=REASON))
-    print(f"\nThis question cost ${extraction.cost_usd:.4f}. Everything is saved in {run_dir}.")
+    seconds = time.monotonic() - started
+    verified = verify(extraction, run_dir, reason=REASON)
+    show(verified)
+
+    # 3. Keep one result for each model, to compare them. verified/ only has the latest.
+    file_name = f"{Path(page.clean_file).stem}-{name}.json"
+    result_file = run_dir / "by_model" / file_name
+    result_file.parent.mkdir(parents=True, exist_ok=True)
+    result_file.write_text(verified.model_dump_json(indent=2), encoding="utf-8")
+    print(f"\nThis question cost ${extraction.cost_usd:.4f} and took {seconds:.0f} seconds.")
+    print(f"Saved in {result_file}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Tool: read (section 03). Turns a saved page into clean text that carries its source.
 
-Spec: docs/lectures/03-getting-pages.md, section 7. Tests: tests/test_web.py, group 5.
+Spec: docs/lectures/03-getting-pages/0-overview.md, section 7. Tests: tests/test_web.py, group 5.
 """
 from pathlib import Path
 from typing import Any

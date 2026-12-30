@@ -1,6 +1,6 @@
 # Reference for lecture 04
 
-*[Overview](../04-extraction.md)*
+*[Overview](0-overview.md)*
 
 Only for looking things up. Everything here is explained in the parts.
 

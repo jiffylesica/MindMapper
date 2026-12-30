@@ -1,6 +1,6 @@
 """Shared web manners for the search and fetch tools (section 03).
 
-Spec: docs/lectures/03-getting-pages.md, section 7. Tests: tests/test_web.py, group 1.
+Spec: docs/lectures/03-getting-pages/0-overview.md, section 7. Tests: tests/test_web.py, group 1.
 """
 import time
 from collections.abc import Callable

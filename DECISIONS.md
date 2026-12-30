@@ -187,3 +187,28 @@ Template: Date / Decision / Options considered / Why / What would make me revisi
 - **Options:** Ask the model for names exactly as written; remove footnotes by how their lines begin (missed 15 of 168).
 - **Why:** The check threw out "ANN" and "neural network", which `merge` needs. The footnotes were 30% of the text, cost money and explain nothing.
 - **Revisit if:** Good names are still lost to irregular plurals, or another site's footnotes get in.
+
+## 2026-12-30: Models are chosen per task, and can be local
+- **Decision:** The settings say which model does which job. Extraction is compared between Claude Sonnet 5.6 and a local model through Ollama, on the same page with the same instructions. Sonnet is the default until then; Opus stays available as a baseline.
+- **Options:** Only Claude models; other paid providers (OpenAI, Google), not compared yet; a model on a rented cloud machine.
+- **Why:** Jiffy found 21 cents a page too expensive, and the provider had never been a real choice: it came from `BOOTSTRAP.md`. `verify` checks quotes in the same way for every model, so they can be compared fairly.
+- **Revisit if:** Neither is good enough at an acceptable cost. Then compare other providers.
+
+## 2026-12-30: Claude runs what is free
+- **Decision:** Claude runs every command that costs nothing. Jiffy does only what costs money, needs their password or key, publishes, or installs something on the computer. What the sandbox can't do runs in a visible tab of the Terminal panel.
+- **Options:** Keep handing commands to Jiffy.
+- **Why:** Jiffy's instruction: too many commands to run by hand.
+- **Revisit if:** A command that seemed free has a cost or a side effect.
+
+## 2026-12-30: Develop with the model we'll deploy
+- **Decision:** No local model. Extraction is compared between Claude Haiku 5.5 and Sonnet 5.6, with Opus 5.6 as the baseline. This replaces the local part of the decision above; choosing a model for each task stays.
+- **Options:** A local model for development and a hosted one for the web page; low-cost models from OpenAI, Google or open-model hosts (offered, not chosen now).
+- **Why:** Jiffy wants others to use MindMapper as a web page. Instructions tuned for one model can't be assumed to work for another. Cost for each map: roughly 0.20 dollars with Haiku, 3.50 with Sonnet and 6.50 with Opus, for 40 very long pages.
+- **Revisit if:** Haiku misses too much and Sonnet costs too much.
+
+## 2026-12-30: One folder for each document, one number for each walkthrough
+- **Decision:** Every lecture and walkthrough is a folder that starts with `0-overview.md`. Walkthroughs get one running number across all sections, in reading order. `docs/README.md` lists everything in order. Lectures keep the number of their section.
+- **Options:** Keep the section's number for walkthroughs and add a letter (05a, 05b).
+- **Why:** Jiffy found repeated numbers confusing and couldn't tell what to read first.
+- **Old and new names:** 00-project-setup is 01, 00-agent-guardrails 02, 01-schema 03, 01-schema-tests 04, 02-trace 05, 02-llm 06, 02-llm-tests 07, 03-web 08, 03-fetch 09, 03-read 10, 03-search 11, 03-web-tests 12, 04-extract 13, 04-extract-tests 14, 05-verify 15, 05-merge 16, 05-verify-merge-tests 17, 05-first-page 18, 05-model-choice 19.
+- **Revisit if:** A new walkthrough has to go between two old ones.

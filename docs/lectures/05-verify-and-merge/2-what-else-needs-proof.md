@@ -1,6 +1,6 @@
 # Part 2: What else needs proof?
 
-*Lecture 05 · [Overview](../05-verify-and-merge.md) · Previous: [Part 1](1-is-the-quote-there.md) · Next: [Part 3, Which cards belong together?](3-which-cards-belong-together.md)*
+*Lecture 05 · [Overview](0-overview.md) · Previous: [Part 1](1-is-the-quote-there.md) · Next: [Part 3, Which cards belong together?](3-which-cards-belong-together.md)*
 
 **The question for this part:** what can still be made up on a card with a real quote?
 

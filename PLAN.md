@@ -81,6 +81,12 @@ Fine-tuning · LangGraph port · embeddings-based merging beyond §05 · deploym
 - **Smarter merging** (decided with Jiffy, 2026-12-27). v0 merges concepts by name and stated aliases only, and never sets `contested`.
   - *Embeddings:* find concepts that mean the same but share no name. Needs a new dependency or service, and a way to explain each merge.
   - *Contested concepts:* have a model compare definitions and quote the parts that clash.
+- **Cheaper by keeping text ready (prompt caching)** (raised by Jiffy, 2026-12-30). Pays off when the same long text is sent again within minutes. For reading different pages, only our instructions repeat (about 1,700 of 32,000 tokens on a long page), so it saves a few percent. In the agent loop (§08), the whole conversation is sent again at each step, and there it can save much more. *Needed first:* the cost formula must count cached tokens at their own prices.
+- **A public web page** (Jiffy's goal, stated 2026-12-30; deployment itself is not in v0). What it means for the costs:
+  - *Same model in development and in use,* so nothing that depends on one computer.
+  - *Share the work:* saved results can be used again when several people ask about the same topic. Decide how old a result may be.
+  - *Limits:* maps per person and spending per day. A public page without them can be used to spend our credit.
+  - *Open models in the cloud:* possible, per token or on a rented machine. A rented machine is billed by the hour, also when idle, so it only pays off with steady use.
 
 ## Lecture format
 See `docs/lecture-standard.md`: a short main file plus a folder of parts, each part answering one question.

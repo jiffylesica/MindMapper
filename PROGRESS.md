@@ -3,7 +3,7 @@
 ## Setup (session 1)
 - [x] Repo skeleton, stubs, `pyproject.toml`, `.gitignore`, `.env.example`, `config/MindMap.toml`
 - [x] `CLAUDE.md`, `AGENT_GUIDELINES.md`, `PLAN.md`, `DECISIONS.md`, `PROGRESS.md`
-- [x] `.claude/settings.json`: approved and saved (walkthrough `00-agent-guardrails.md`)
+- [x] `.claude/settings.json`: approved and saved (walkthrough `02-agent-guardrails`)
 - [x] CC00, CC01, CC02 lessons written (do CC00 first, then lecture 00, CC01, CC02, lecture 01)
 - [x] `README.md` (how to use the project and Claude Code)
 - [x] Install tooling: pip + venv, `.venv/` created, packages installed (2026-12-18)
@@ -11,10 +11,10 @@
 ## Sections (tick each explain-back item when you can answer it aloud)
 - [x] 00 Orientation: lecture read (explain-back checklist optional)
 - [x] 01 Ontology schema: tests green, walkthrough read, schema v1 frozen 2026-12-21 (explain-back checklist optional)
-- [ ] 02 LLM client and trace: lecture and test walkthrough read (2026-12-22); at Jiffy's instruction Claude wrote `trace.py` and `llm.py` (all 57 tests pass). Walkthroughs `02-trace.md` and `02-llm.md` read (2026-12-27). Left: first real call once there is an API key
-- [ ] 03 Search, fetch, read: lecture, tests and all four files written by Claude at Jiffy's instruction (2026-12-27, 34/34 tests). Left: Jiffy reads the walkthroughs `03-web.md`, `03-fetch.md`, `03-read.md` and `03-search.md`; a public repository page for the `User-Agent`; config values (lecture 03, section 10, step 4); first real visit to Wikipedia
-- [ ] 04 Extraction: lecture read; `extract.py` written by Claude at Jiffy's instruction (2026-12-27, 19/19 tests). Left: Jiffy reads walkthrough `04-extract.md`; try the instructions on a real page once there is an API key, and judge the result by hand (lecture 04, part 5)
-- [ ] 05 Verify and merge: lecture, tests and code written by Claude (2026-12-27, 50/50 tests). Left: Jiffy reads the lecture and the walkthroughs `05-verify.md`, `05-merge.md` and `05-verify-merge-tests.md`; look at the `rejected` list of the first real page
+- [ ] 02 LLM client and trace: lecture and test walkthrough read (2026-12-22); at Jiffy's instruction Claude wrote `trace.py` and `llm.py` (all 57 tests pass). Walkthroughs `05-trace` and `06-llm` read (2026-12-27). Left: first real call once there is an API key
+- [ ] 03 Search, fetch, read: lecture, tests and all four files written by Claude at Jiffy's instruction (2026-12-27, 34/34 tests). Left: Jiffy reads the walkthroughs `08-web`, `09-fetch`, `10-read` and `11-search`; a public repository page for the `User-Agent`; config values (lecture 03, section 10, step 4); first real visit to Wikipedia
+- [ ] 04 Extraction: lecture read; `extract.py` written by Claude at Jiffy's instruction (2026-12-27, 19/19 tests). Left: Jiffy reads walkthrough `13-extract`; try the instructions on a real page once there is an API key, and judge the result by hand (lecture 04, part 5)
+- [ ] 05 Verify and merge: lecture, tests and code written by Claude (2026-12-27, 50/50 tests). Left: Jiffy reads the lecture and the walkthroughs `15-verify`, `16-merge` and `17-verify-merge-tests`; look at the `rejected` list of the first real page
 - [ ] 06 Graph, ranking, rings
 - [ ] 07 Viewer
 - [ ] 08 Agent loop (first end-to-end run)
@@ -22,9 +22,10 @@
 - [ ] 10 Agent vs pipeline
 
 ## Walkthroughs worked through
-- [ ] 00-project-setup · [ ] 01-schema-tests · [ ] 00-agent-guardrails (after settings approved)
+- [ ] 01-project-setup · [ ] 04-schema-tests · [ ] 02-agent-guardrails (after settings approved)
 
 ## Session log
+Entries before 2026-12-30 use the old names of the walkthroughs. The new names are in the last entry of `DECISIONS.md` about documents.
 - 2026-11-22 (session 1): bootstrap. Created skeleton, docs, lectures 00 and 01, schema tests, CC01/CC02. Settings file approved and saved.
 - 2026-11-22 (session 1, later): switched examples from rowing to simple everyday ones; fixtures now in `fixtures/toy/` (bicycle theme). Tests still fail at import (35 tests ready).
 - 2026-11-22 (session 1, later): added docs/lecture-standard.md; rewrote lectures 00 and 01 to it (exercise answer keys were checked by running them). Re-read both before starting.
@@ -65,3 +66,7 @@
 - 2026-12-27: Jiffy decided to keep the quotes. Schema v2: `Definition` has a required `excerpt`, and `Person.why_they_matter` is a list of `Claim`s (38 schema tests; section 01 documents updated). Built section 05: `verify.py`, `merge.py`, 50 tests, lecture 05 and three walkthroughs. All 161 tests pass. Of 41 deliberate mistakes, 38 were caught at first; two tests made stricter and one line simplified. No real model's answers have been through it yet. For section 06: `merged.json` can hold the same link twice, once for each source. For section 07: `contested: false` means "nobody judged this", so don't show it as agreement.
 - 2026-12-30: The project is on GitHub (public), with only a GitHub noreply address in the commits. Prepared the first real page: settings filled in (model, prices, 1 dollar limit, `User-Agent`, sites), `config.py` and `one_page.py` with 14 tests, walkthrough `05-first-page.md`. All 175 tests pass. No real website or model contacted yet. Next, by Jiffy in their own terminal: the free step on Wikipedia's "Smart grid", own notes, sign-in to the Claude API, then the paid step; then judge the `THROWN OUT` list together.
 - 2026-12-30: **First real page** (Wikipedia, "Smart grid", topic "AI in energy", Claude Opus 5.6): 0.21 dollars. 7 concepts and 1 link; all 8 quotes copied letter for letter; nothing invented. Two good other names were wrongly thrown out (plurals), and 30% of the text was footnotes. Both repaired: regular plurals count for other names, and `read` leaves out Wikipedia's list of footnotes. pytest now skips `.env`. All 182 tests pass. The page's text changed, so asking again is a new, paid question. Still open: three concepts were named but hardly explained ("analytical tool", "distributed intelligent agent", "wide area protection system"); judge this on two or three pages before changing the instructions. For section 08: the choice of pages matters, since this one says little about AI.
+- 2026-12-30: After the first page, Jiffy asked for lower costs and noted that only Anthropic had been considered. Decided to compare Claude Sonnet 5.6 with a local model. Added `[tasks]` and `[models]` to the settings, `ollama.py`, and `--model` in `one_page.py`; results are kept for each model in `by_model/`. Walkthrough `05-model-choice.md`. All 195 tests pass. The real Ollama hasn't been tried yet. Next, by Jiffy: open Ollama, run Smart grid with `granite3.3:8b` (already installed, free), then Sonnet (about 9 cents); compare without looking at which is which.
+- 2026-12-30: Claude now runs free commands itself. **First local model:** `granite3.3:8b` through Ollama, on Smart grid: free, 105 seconds. The connection works. The result is poor for the topic: 8 general concepts about smart grids, none about AI; it missed neural networks and forecasting, which Opus found. Quotes were mostly exact (1 of 11 changed). It also filled `said_by` with "page_text" on every card, which `verify` removed. Next: a stronger local model (`qwen3.6:35b`, 23 GB, needs Jiffy's OK) and Sonnet (paid, by Jiffy).
+- 2026-12-30: Jiffy pointed out that a local model can't serve a public web page, so development must use the model that will be deployed. Removed the Ollama code the same day. Added Haiku 5.5 (with a longest input, because its price rises above 100,000 tokens). All 186 tests pass. The Opus answer was checked again against the shorter text, for comparison. Next: Jiffy makes one paid run each with Haiku and Sonnet (about 10 cents), then a blind comparison.
+- 2026-12-30: at Jiffy's request, reorganised the documents. Every lecture and walkthrough is a folder that starts with `0-overview.md`; walkthroughs have one running number (01 to 19) in reading order, the code before its tests; each overview links to what comes before and after. New reading guide: `docs/README.md`. All links and quotes checked; no code logic changed, 186 tests pass. The two paid runs (Haiku, Sonnet) are still to do. Jiffy has more to reorganise first.

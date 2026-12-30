@@ -7,7 +7,7 @@ from MindMap.config import CONFIG_FILE, load_settings
 
 def test_the_real_settings_are_valid():
     settings = load_settings()
-    assert settings.model.name
+    assert settings.tasks.extract in settings.models
     assert "en.wikipedia.org" in settings.sites
 
 
@@ -26,8 +26,16 @@ def test_the_real_user_agent_names_us_without_an_email_address():
         ("max_usd = 1.0", ""),
         ("seconds_before_search = 5.0", "seconds_before_search = 1.0"),
         ("input_usd_per_mtok = 4.0", "input_usd_per_mtok = 0.0"),
+        ('extract = "claude-sonnet-5-6"', 'extract = "claude-sonet"'),
     ],
-    ids=["negative", "misspelled", "missing", "impolite", "free model"],
+    ids=[
+        "negative",
+        "misspelled",
+        "missing",
+        "impolite",
+        "free model",
+        "unknown model",
+    ],
 )
 def test_bad_settings_are_refused(tmp_path, line, bad_line):
     text = CONFIG_FILE.read_text(encoding="utf-8")
